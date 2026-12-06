@@ -1,0 +1,342 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Art Frames | HALAL ACTS</title>
+
+    <meta name="description" content="Discover elegant Islamic, floral and luxury art frames at HALAL ACTS.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        .art-products {
+            padding: 70px 7%;
+            text-align: center;
+        }
+
+        .art-products > h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            color: #102c1d;
+            margin: 15px 0;
+        }
+
+        .art-products > p:not(.eyebrow) {
+            color: #665d4e;
+        }
+
+        .art-product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .art-product-card {
+            background: #faf4e7;
+            padding: 15px;
+            border: 1px solid #c5a05e;
+            transition: transform 0.3s ease;
+        }
+
+        .art-product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .art-product-card img {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .art-product-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            margin: 18px 0 8px;
+            color: #102c1d;
+        }
+
+        .art-price {
+            color: #9b783e;
+            margin-bottom: 18px;
+            font-weight: 500;
+        }
+
+        .art-product-card button {
+            cursor: pointer;
+            border: none;
+        }
+
+        .back-collections {
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        /* SHOPPING BAG */
+
+        .bag-panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 400px;
+            max-width: 90%;
+            height: 100vh;
+            background: #faf4e7;
+            padding: 30px 22px;
+            z-index: 9999;
+            overflow-y: auto;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.2);
+            transform: translateX(110%);
+            transition: transform 0.4s ease;
+        }
+
+        .bag-panel.open {
+            transform: translateX(0);
+        }
+
+        .bag-item {
+            display: flex;
+            gap: 15px;
+            padding: 18px 0;
+            border-bottom: 1px solid #c5a05e;
+            text-align: left;
+        }
+
+        .bag-item img {
+            width: 95px;
+            height: 110px;
+            object-fit: cover;
+        }
+
+        .bag-item-details {
+            flex: 1;
+        }
+
+        .bag-item-details h3 {
+            color: #102c1d;
+            font-family: 'Cormorant Garamond', serif;
+            margin: 0 0 8px;
+            font-size: 20px;
+        }
+
+        .bag-item-details p {
+            color: #9b783e;
+            margin: 5px 0 12px;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quantity-controls button {
+            background: #102c1d;
+            color: #fff;
+            border: none;
+            padding: 5px 12px;
+            cursor: pointer;
+        }
+
+        .bag-total {
+            margin-top: 25px;
+            color: #102c1d;
+            border-top: 1px solid #c5a05e;
+            padding-top: 15px;
+        }
+
+        @media (max-width: 700px) {
+            .art-product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .art-product-card img {
+                height: 300px;
+            }
+
+            .art-products > h2 {
+                font-size: 38px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <a href="index.html" class="logo">HALAL ACTS</a>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="index.html#collections">COLLECTIONS</a>
+        <a href="index.html#about">ABOUT</a>
+        <a href="index.html#contact">CONTACT</a>
+    </nav>
+
+    <button class="bag-button" onclick="showBag()">
+        BAG (<span id="bag-count">0</span>)
+    </button>
+
+</header>
+
+
+<!-- MAIN CONTENT -->
+
+<main>
+
+    <section class="art-products">
+
+        <p class="eyebrow">HALAL ACTS COLLECTION</p>
+
+        <h2>Elegant Art Frames</h2>
+
+        <p>
+            Beautiful artwork to add elegance and meaning to your space.
+        </p>
+
+
+        <div class="art-product-grid">
+
+            <!-- PRODUCT 1 -->
+
+            <div class="art-product-card">
+
+                <img
+                    src="images/art-product-1.jpg.jpg"
+                    alt="Elegant Islamic Art Frame"
+                >
+
+                <h3>Elegant Islamic Art</h3>
+
+                <p class="art-price">Rs. 2,500</p>
+
+                <button
+                    class="gold-button"
+                    onclick="addToBag(
+                        'Elegant Islamic Art',
+                        2500,
+                        'images/art-product-1.jpg.jpg'
+                    )"
+                >
+                    ADD TO BAG
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT 2 -->
+
+            <div class="art-product-card">
+
+                <img
+                    src="images/art-product-2.jpg.jpg"
+                    alt="Beautiful Floral Art Frame"
+                >
+
+                <h3>Beautiful Floral Art</h3>
+
+                <p class="art-price">Rs. 2,800</p>
+
+                <button
+                    class="gold-button"
+                    onclick="addToBag(
+                        'Beautiful Floral Art',
+                        2800,
+                        'images/art-product-2.jpg.jpg'
+                    )"
+                >
+                    ADD TO BAG
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT 3 -->
+
+            <div class="art-product-card">
+
+                <img
+                    src="images/art-product-3.jpg.jpg"
+                    alt="Luxury Calligraphy Art Frame"
+                >
+
+                <h3>Luxury Calligraphy Art</h3>
+
+                <p class="art-price">Rs. 3,200</p>
+
+                <button
+                    class="gold-button"
+                    onclick="addToBag(
+                        'Luxury Calligraphy Art',
+                        3200,
+                        'images/art-product-3.jpg.jpg'
+                    )"
+                >
+                    ADD TO BAG
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <a href="index.html#collections" class="gold-button back-collections">
+            BACK TO COLLECTIONS
+        </a>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+    <h2>HALAL ACTS</h2>
+
+    <p>Where Love Meets Blessings</p>
+
+    <p>Art Frames • Nikkah Frames • Nikkah Booklets</p>
+
+    <p class="copyright">
+        © 2026 HALAL ACTS. All rights reserved.
+    </p>
+
+</footer>
+
+
+<!-- SHOPPING BAG -->
+
+<div class="bag-panel" id="bag-panel">
+
+    <button onclick="closeBag()" class="close-button">
+        CLOSE ×
+    </button>
+
+    <h2>Your Shopping Bag</h2>
+
+    <div id="bag-message">
+        Your bag is currently empty.
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
+```

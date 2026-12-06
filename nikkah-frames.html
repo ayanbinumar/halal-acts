@@ -1,0 +1,234 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nikkah Frames | HALAL ACTS</title>
+    <meta name="description" content="Beautiful and elegant Nikkah Frames by HALAL ACTS.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        .nikkah-page {
+            min-height: 100vh;
+            padding: 60px 7%;
+            background: #faf4e7;
+        }
+
+        .nikkah-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .nikkah-heading h1 {
+            color: #102c1d;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .nikkah-heading p {
+            color: #806b48;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .nikkah-product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .nikkah-product-card {
+            background: #fffdf8;
+            border: 1px solid #e4d5b8;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(16, 44, 29, 0.07);
+        }
+
+        .nikkah-product-card img {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            display: block;
+            margin-bottom: 18px;
+        }
+
+        .nikkah-product-card h2 {
+            font-family: 'Cormorant Garamond', serif;
+            color: #102c1d;
+            font-size: 25px;
+            margin: 10px 0;
+        }
+
+        .nikkah-price {
+            color: #a27d3f;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            margin-bottom: 18px;
+        }
+
+        .nikkah-add-button {
+            width: 100%;
+            padding: 13px;
+            background: #102c1d;
+            color: #fff;
+            border: 1px solid #c5a05e;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .nikkah-add-button:hover {
+            background: #c5a05e;
+            color: #102c1d;
+        }
+
+        .back-home {
+            display: block;
+            width: fit-content;
+            margin: 45px auto 0;
+            color: #102c1d;
+            text-decoration: none;
+            border-bottom: 1px solid #c5a05e;
+            padding-bottom: 5px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        @media (max-width: 800px) {
+            .nikkah-product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .nikkah-product-card img {
+                height: 260px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .nikkah-page {
+                padding: 40px 5%;
+            }
+
+            .nikkah-heading h1 {
+                font-size: 38px;
+            }
+
+            .nikkah-product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nikkah-product-card img {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a href="index.html" class="logo">HALAL ACTS</a>
+
+        <button class="bag-button" onclick="showBag()">
+            BAG (<span id="bag-count">0</span>)
+        </button>
+    </header>
+
+    <main class="nikkah-page">
+
+        <div class="nikkah-heading">
+            <h1>Nikkah Frames</h1>
+            <p>BEAUTIFUL MEMORIES, FOREVER TREASURED</p>
+        </div>
+
+        <div class="nikkah-product-grid">
+
+            <!-- PRODUCT 1 -->
+            <div class="nikkah-product-card">
+                <img
+                    src="./images/nikkah-product-1.jpg.jpg"
+                    alt="Elegant Nikkah Frame"
+                >
+
+                <h2>Elegant Nikkah Frame</h2>
+                <p class="nikkah-price">Rs. 3,500</p>
+
+                <button
+                    class="nikkah-add-button"
+                    onclick="addToBag('Elegant Nikkah Frame', 3500, './images/nikkah-product-1.jpg.jpg')"
+                >
+                    ADD TO BAG
+                </button>
+            </div>
+
+            <!-- PRODUCT 2 -->
+            <div class="nikkah-product-card">
+                <img
+                    src="./images/nikkah-product-2.jpg.jpg"
+                    alt="Luxury Nikkah Frame"
+                >
+
+                <h2>Luxury Nikkah Frame</h2>
+                <p class="nikkah-price">Rs. 4,000</p>
+
+                <button
+                    class="nikkah-add-button"
+                    onclick="addToBag('Luxury Nikkah Frame', 4000, './images/nikkah-product-2.jpg.jpg')"
+                >
+                    ADD TO BAG
+                </button>
+            </div>
+
+            <!-- PRODUCT 3 -->
+            <div class="nikkah-product-card">
+                <img
+                    src="./images/nikkah-product-3.jpg.jpg"
+                    alt="Premium Nikkah Frame"
+                >
+
+                <h2>Premium Nikkah Frame</h2>
+                <p class="nikkah-price">Rs. 4,500</p>
+
+                <button
+                    class="nikkah-add-button"
+                    onclick="addToBag('Premium Nikkah Frame', 4500, './images/nikkah-product-3.jpg.jpg')"
+                >
+                    ADD TO BAG
+                </button>
+            </div>
+
+        </div>
+
+        <a href="index.html" class="back-home">← Back to Home</a>
+
+    </main>
+
+    <!-- SHOPPING BAG -->
+    <div class="bag-panel" id="bag-panel">
+
+        <button class="close-bag" onclick="closeBag()">×</button>
+
+        <h2>Your Shopping Bag</h2>
+
+        <div id="bag-message">
+            Your bag is currently empty.
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+```

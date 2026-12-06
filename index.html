@@ -1,0 +1,141 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HALAL ACTS | Where Love Meets Blessings</title>
+
+    <meta name="description" content="Beautiful Art Frames, Nikkah Frames and Nikkah Booklets by HALAL ACTS.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <a href="index.html" class="logo">HALAL ACTS</a>
+
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="#collections">COLLECTIONS</a>
+            <a href="#about">ABOUT</a>
+            <a href="#contact">CONTACT</a>
+        </nav>
+
+        <button class="bag-button" onclick="showBag()">
+            BAG (<span id="bag-count">0</span>)
+        </button>
+
+    </header>
+
+    <main>
+
+        <!-- TOP BANNER -->
+        <section class="banner-section">
+
+            <img
+                src="halal-banner.png/halal-banner.png"
+                alt="HALAL ACTS - Where Love Meets Blessings"
+                class="main-banner"
+            >
+
+            <a href="#collections" class="gold-button">
+                EXPLORE COLLECTIONS
+            </a>
+
+        </section>
+
+        <!-- COLLECTIONS -->
+        <section class="collections" id="collections">
+
+            <p class="eyebrow">DISCOVER OUR COLLECTIONS</p>
+
+            <h2>Explore Our Collections</h2>
+
+            <div class="collection-grid">
+
+                <a href="art-frames.html" class="collection-card">
+                    <div class="collection-image art-image"></div>
+                    <h3>Art Frames</h3>
+                    <span>EXPLORE COLLECTION</span>
+                </a>
+
+                <a href="nikkah-frames.html" class="collection-card">
+                    <div class="collection-image nikkah-image"></div>
+                    <h3>Nikkah Frames</h3>
+                    <span>EXPLORE COLLECTION</span>
+                </a>
+
+                <a href="nikkah-booklets.html" class="collection-card">
+                    <div class="collection-image booklet-image"></div>
+                    <h3>Nikkah Booklets</h3>
+                    <span>EXPLORE COLLECTION</span>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about" id="about">
+
+            <p class="eyebrow">ABOUT US</p>
+
+            <h2>HALAL ACTS</h2>
+
+            <p>
+                At HALAL ACTS, we create beautiful and meaningful pieces
+                for your special moments. Discover elegant designs made
+                to celebrate memories and blessings.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+
+        <h2>HALAL ACTS</h2>
+
+        <p>Where Love Meets Blessings</p>
+
+        <p>Art Frames • Nikkah Frames • Nikkah Booklets</p>
+
+        <p class="copyright">
+            © 2026 HALAL ACTS. All rights reserved.
+        </p>
+
+    </footer>
+
+    <!-- SHOPPING BAG -->
+    <div class="bag-panel" id="bag-panel">
+
+        <button onclick="closeBag()" class="close-button">
+            CLOSE ×
+        </button>
+
+        <h2>Your Shopping Bag</h2>
+
+        <p id="bag-message">
+            Your bag is currently empty.
+        </p>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="./script.js" defer></script>
+
+</body>
+</html>
+```
