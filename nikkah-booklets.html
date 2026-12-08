@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,130 +6,312 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Nikkah Booklets | HALAL ACTS</title>
-    <meta name="description" content="Elegant Nikkah Booklets by HALAL ACTS.">
+    <meta name="description" content="Personalized and elegant Nikkah Booklets by HALAL ACTS.">
 
     <link rel="stylesheet" href="style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <style>
         .booklet-page {
-            min-height: 100vh;
-            padding: 60px 7%;
-            background: #faf4e7;
+            min-height:100vh;
+            padding:60px 7%;
+            background:#faf4e7;
         }
 
         .booklet-heading {
-            text-align: center;
-            margin-bottom: 45px;
+            text-align:center;
+            margin-bottom:45px;
         }
 
         .booklet-heading h1 {
-            color: #102c1d;
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 48px;
-            margin-bottom: 10px;
+            color:#102c1d;
+            font-family:'Cormorant Garamond',serif;
+            font-size:48px;
+            margin-bottom:10px;
         }
 
         .booklet-heading p {
-            color: #806b48;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 13px;
-            letter-spacing: 2px;
+            color:#806b48;
+            font-family:'Montserrat',sans-serif;
+            font-size:13px;
+            letter-spacing:2px;
         }
 
+        /* PERSONALIZATION STUDIO */
+
+        .personalization-studio {
+            max-width:1100px;
+            margin:0 auto 55px;
+            padding:30px;
+            background:#fffdf8;
+            border:1px solid #c5a05e;
+            box-shadow:0 5px 20px rgba(16,44,29,.07);
+        }
+
+        .studio-heading {
+            text-align:center;
+            margin-bottom:30px;
+        }
+
+        .studio-heading h2 {
+            font-family:'Cormorant Garamond',serif;
+            font-size:36px;
+            color:#102c1d;
+            margin:0 0 8px;
+        }
+
+        .studio-heading p {
+            font-family:'Montserrat',sans-serif;
+            color:#806b48;
+            font-size:11px;
+            letter-spacing:1.5px;
+            line-height:1.8;
+        }
+
+        .studio-grid {
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:25px;
+            align-items:start;
+        }
+
+        .studio-form {
+            display:flex;
+            flex-direction:column;
+            gap:16px;
+        }
+
+        .studio-field label {
+            display:block;
+            color:#102c1d;
+            font-family:'Montserrat',sans-serif;
+            font-size:11px;
+            font-weight:600;
+            margin-bottom:8px;
+        }
+
+        .studio-field input,
+        .studio-field textarea {
+            width:100%;
+            padding:13px;
+            background:white;
+            border:1px solid #d9c8a5;
+            color:#102c1d;
+            font-family:'Montserrat',sans-serif;
+            font-size:13px;
+            outline:none;
+        }
+
+        .studio-field input:focus,
+        .studio-field textarea:focus {
+            border-color:#c5a05e;
+        }
+
+        .studio-field textarea {
+            min-height:85px;
+            resize:vertical;
+        }
+
+        .preview-title {
+            text-align:center;
+            font-family:'Montserrat',sans-serif;
+            font-size:11px;
+            letter-spacing:2px;
+            color:#98733c;
+            margin-bottom:14px;
+        }
+
+        .nikkah-preview {
+            min-height:350px;
+            padding:25px;
+            background:#faf4e7;
+            border:2px solid #c5a05e;
+            outline:1px solid #e4d5b8;
+            outline-offset:-8px;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            color:#102c1d;
+        }
+
+        .preview-top {
+            font-family:'Montserrat',sans-serif;
+            font-size:10px;
+            letter-spacing:3px;
+            color:#98733c;
+            margin-bottom:20px;
+        }
+
+        .preview-names {
+            font-family:'Cormorant Garamond',serif;
+            font-size:29px;
+            font-weight:600;
+            line-height:1.4;
+            overflow-wrap:anywhere;
+        }
+
+        .preview-and {
+            font-family:'Cormorant Garamond',serif;
+            font-size:22px;
+            color:#c5a05e;
+            margin:5px 0;
+        }
+
+        .preview-date {
+            font-family:'Montserrat',sans-serif;
+            font-size:12px;
+            margin-top:20px;
+            color:#806b48;
+        }
+
+        .preview-location {
+            font-family:'Montserrat',sans-serif;
+            font-size:11px;
+            margin-top:10px;
+            color:#806b48;
+            overflow-wrap:anywhere;
+        }
+
+        .preview-message {
+            font-family:'Cormorant Garamond',serif;
+            font-size:17px;
+            font-style:italic;
+            margin-top:18px;
+            max-width:100%;
+            overflow-wrap:anywhere;
+        }
+
+        .preview-footer {
+            font-family:'Montserrat',sans-serif;
+            font-size:9px;
+            letter-spacing:2px;
+            color:#98733c;
+            margin-top:22px;
+        }
+
+        .studio-note {
+            color:#806b48;
+            font-size:10px;
+            line-height:1.8;
+            margin-top:18px;
+            text-align:center;
+        }
+
+        /* PRODUCTS */
+
         .booklet-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 30px;
-            max-width: 1200px;
-            margin: auto;
+            display:grid;
+            grid-template-columns:repeat(3,minmax(0,1fr));
+            gap:30px;
+            max-width:1200px;
+            margin:auto;
         }
 
         .booklet-card {
-            background: #fffdf8;
-            border: 1px solid #e4d5b8;
-            padding: 15px;
-            text-align: center;
-            box-shadow: 0 5px 20px rgba(16, 44, 29, 0.07);
+            background:#fffdf8;
+            border:1px solid #e4d5b8;
+            padding:15px;
+            text-align:center;
+            box-shadow:0 5px 20px rgba(16,44,29,.07);
         }
 
         .booklet-card img {
-            width: 100%;
-            height: 330px;
-            object-fit: cover;
-            display: block;
-            margin-bottom: 18px;
+            width:100%;
+            height:330px;
+            object-fit:cover;
+            display:block;
+            margin-bottom:18px;
         }
 
         .booklet-card h2 {
-            font-family: 'Cormorant Garamond', serif;
-            color: #102c1d;
-            font-size: 25px;
-            margin: 10px 0;
+            font-family:'Cormorant Garamond',serif;
+            color:#102c1d;
+            font-size:25px;
+            margin:10px 0;
         }
 
         .booklet-price {
-            color: #a27d3f;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 16px;
-            margin-bottom: 18px;
+            color:#a27d3f;
+            font-family:'Montserrat',sans-serif;
+            font-size:16px;
+            margin-bottom:18px;
         }
 
         .booklet-add-button {
-            width: 100%;
-            padding: 13px;
-            background: #102c1d;
-            color: #fff;
-            border: 1px solid #c5a05e;
-            cursor: pointer;
-            font-family: 'Montserrat', sans-serif;
-            letter-spacing: 1px;
-            transition: 0.3s;
+            width:100%;
+            padding:13px;
+            background:#102c1d;
+            color:#fff;
+            border:1px solid #c5a05e;
+            cursor:pointer;
+            font-family:'Montserrat',sans-serif;
+            letter-spacing:1px;
+            transition:.3s;
         }
 
         .booklet-add-button:hover {
-            background: #c5a05e;
-            color: #102c1d;
+            background:#c5a05e;
+            color:#102c1d;
         }
 
         .booklet-back {
-            display: block;
-            width: fit-content;
-            margin: 45px auto 0;
-            color: #102c1d;
-            text-decoration: none;
-            border-bottom: 1px solid #c5a05e;
-            padding-bottom: 5px;
-            font-family: 'Montserrat', sans-serif;
+            display:block;
+            width:fit-content;
+            margin:45px auto 0;
+            color:#102c1d;
+            text-decoration:none;
+            border-bottom:1px solid #c5a05e;
+            padding-bottom:5px;
+            font-family:'Montserrat',sans-serif;
         }
 
-        @media (max-width: 800px) {
+        @media(max-width:800px) {
             .booklet-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-columns:repeat(2,minmax(0,1fr));
             }
 
             .booklet-card img {
-                height: 260px;
+                height:260px;
+            }
+
+            .studio-grid {
+                grid-template-columns:1fr;
             }
         }
 
-        @media (max-width: 550px) {
+        @media(max-width:550px) {
             .booklet-page {
-                padding: 40px 5%;
+                padding:40px 5%;
             }
 
             .booklet-heading h1 {
-                font-size: 38px;
+                font-size:38px;
             }
 
             .booklet-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns:1fr;
             }
 
             .booklet-card img {
-                height: 350px;
+                height:350px;
+            }
+
+            .personalization-studio {
+                padding:20px 15px;
+            }
+
+            .studio-heading h2 {
+                font-size:30px;
+            }
+
+            .nikkah-preview {
+                min-height:320px;
+                padding:20px;
             }
         }
     </style>
@@ -152,57 +334,220 @@
             <p>BEAUTIFULLY DESIGNED FOR YOUR SPECIAL DAY</p>
         </div>
 
+        <!-- PERSONALIZATION STUDIO -->
+
+        <section class="personalization-studio">
+
+            <div class="studio-heading">
+                <h2>Personalization Studio</h2>
+                <p>MAKE YOUR NIKKAH BOOKLET TRULY YOURS</p>
+            </div>
+
+            <div class="studio-grid">
+
+                <!-- CUSTOMER FORM -->
+
+                <div class="studio-form">
+
+                    <div class="studio-field">
+                        <label for="bride-name">Bride Full Name *</label>
+                        <input
+                            type="text"
+                            id="bride-name"
+                            placeholder="Enter bride's full name"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="studio-field">
+                        <label for="groom-name">Groom Full Name *</label>
+                        <input
+                            type="text"
+                            id="groom-name"
+                            placeholder="Enter groom's full name"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="studio-field">
+                        <label for="nikkah-date">Nikkah Date *</label>
+                        <input
+                            type="date"
+                            id="nikkah-date"
+                            required
+                        >
+                    </div>
+
+                    <div class="studio-field">
+                        <label for="nikkah-location">Nikkah Location</label>
+                        <input
+                            type="text"
+                            id="nikkah-location"
+                            placeholder="Enter Nikkah location"
+                            maxlength="150"
+                        >
+                    </div>
+
+                    <div class="studio-field">
+                        <label for="special-message">Special Message</label>
+                        <textarea
+                            id="special-message"
+                            placeholder="Write your special message..."
+                            maxlength="300"
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <!-- LIVE PREVIEW -->
+
+                <div>
+
+                    <div class="preview-title">
+                        YOUR LIVE PREVIEW
+                    </div>
+
+                    <div class="nikkah-preview">
+
+                        <div class="preview-top">
+                            HALAL ACTS
+                        </div>
+
+                        <div class="preview-names">
+                            <span id="preview-bride">Bride Name</span>
+                        </div>
+
+                        <div class="preview-and">
+                            &
+                        </div>
+
+                        <div class="preview-names">
+                            <span id="preview-groom">Groom Name</span>
+                        </div>
+
+                        <div class="preview-date" id="preview-date">
+                            Your Nikkah Date
+                        </div>
+
+                        <div class="preview-location" id="preview-location">
+                            Your Nikkah Location
+                        </div>
+
+                        <div class="preview-message" id="preview-message">
+                            Your special message will appear here
+                        </div>
+
+                        <div class="preview-footer">
+                            WHERE LOVE MEETS BLESSINGS
+                        </div>
+
+                    </div>
+
+                    <p class="studio-note">
+                        Preview is a sample of your personalization.
+                        Final printing layout may vary slightly.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BOOKLET PRODUCTS -->
+
         <div class="booklet-grid">
 
             <!-- PRODUCT 1 -->
+
             <div class="booklet-card">
-                <img src="./images/nikkah-booklet-1.jpg"
-                     alt="Classic Nikkah Booklet">
+
+                <img
+                    src="./images/nikkah-booklet-1.jpg"
+                    alt="Classic Nikkah Booklet"
+                >
 
                 <h2>Classic Nikkah Booklet</h2>
+
                 <p class="booklet-price">Rs. 2,000</p>
 
-                <button class="booklet-add-button"
-                    onclick="addToBag('Classic Nikkah Booklet', 2000, './images/nikkah-booklet-1.jpg')">
+                <button
+                    class="booklet-add-button"
+                    onclick="addPersonalizedBooklet(
+                        'Classic Nikkah Booklet',
+                        2000,
+                        './images/nikkah-booklet-1.jpg'
+                    )"
+                >
                     ADD TO BAG
                 </button>
+
             </div>
 
             <!-- PRODUCT 2 -->
+
             <div class="booklet-card">
-                <img src="./images/nikkah-booklet-2.jpg"
-                     alt="Floral Nikkah Booklet">
+
+                <img
+                    src="./images/nikkah-booklet-2.jpg"
+                    alt="Floral Nikkah Booklet"
+                >
 
                 <h2>Floral Nikkah Booklet</h2>
+
                 <p class="booklet-price">Rs. 2,500</p>
 
-                <button class="booklet-add-button"
-                    onclick="addToBag('Floral Nikkah Booklet', 2500, './images/nikkah-booklet-2.jpg')">
+                <button
+                    class="booklet-add-button"
+                    onclick="addPersonalizedBooklet(
+                        'Floral Nikkah Booklet',
+                        2500,
+                        './images/nikkah-booklet-2.jpg'
+                    )"
+                >
                     ADD TO BAG
                 </button>
+
             </div>
 
             <!-- PRODUCT 3 -->
+
             <div class="booklet-card">
-                <img src="./images/nikkah-booklet-3.jpg"
-                     alt="Luxury Nikkah Booklet">
+
+                <img
+                    src="./images/nikkah-booklet-3.jpg"
+                    alt="Luxury Nikkah Booklet"
+                >
 
                 <h2>Luxury Nikkah Booklet</h2>
+
                 <p class="booklet-price">Rs. 3,000</p>
 
-                <button class="booklet-add-button"
-                    onclick="addToBag('Luxury Nikkah Booklet', 3000, './images/nikkah-booklet-3.jpg')">
+                <button
+                    class="booklet-add-button"
+                    onclick="addPersonalizedBooklet(
+                        'Luxury Nikkah Booklet',
+                        3000,
+                        './images/nikkah-booklet-3.jpg'
+                    )"
+                >
                     ADD TO BAG
                 </button>
+
             </div>
 
         </div>
 
-        <a href="index.html" class="booklet-back">← Back to Home</a>
+        <a href="index.html" class="booklet-back">
+            ← Back to Home
+        </a>
 
     </main>
 
     <!-- SHOPPING BAG -->
+
     <div class="bag-panel" id="bag-panel">
 
         <button class="close-bag" onclick="closeBag()">×</button>
@@ -217,6 +562,124 @@
 
     <script src="script.js"></script>
 
+    <script>
+    "use strict";
+
+    /* ==================================
+       LIVE PERSONALIZATION PREVIEW
+    ================================== */
+
+    const brideInput = document.getElementById("bride-name");
+    const groomInput = document.getElementById("groom-name");
+    const dateInput = document.getElementById("nikkah-date");
+    const locationInput = document.getElementById("nikkah-location");
+    const messageInput = document.getElementById("special-message");
+
+    function formatPreviewDate(value) {
+
+        if (!value) {
+            return "Your Nikkah Date";
+        }
+
+        const parts = value.split("-");
+
+        if (parts.length !== 3) {
+            return value;
+        }
+
+        return new Date(
+            Number(parts[0]),
+            Number(parts[1]) - 1,
+            Number(parts[2])
+        ).toLocaleDateString("en-GB", {
+            day:"numeric",
+            month:"long",
+            year:"numeric"
+        });
+    }
+
+    function updateBookletPreview() {
+
+        document.getElementById("preview-bride").textContent =
+            brideInput.value.trim() || "Bride Name";
+
+        document.getElementById("preview-groom").textContent =
+            groomInput.value.trim() || "Groom Name";
+
+        document.getElementById("preview-date").textContent =
+            formatPreviewDate(dateInput.value);
+
+        document.getElementById("preview-location").textContent =
+            locationInput.value.trim() || "Your Nikkah Location";
+
+        document.getElementById("preview-message").textContent =
+            messageInput.value.trim() ||
+            "Your special message will appear here";
+    }
+
+    [
+        brideInput,
+        groomInput,
+        dateInput,
+        locationInput,
+        messageInput
+    ].forEach(input => {
+        input.addEventListener("input", updateBookletPreview);
+        input.addEventListener("change", updateBookletPreview);
+    });
+
+    /* ==================================
+       ADD PERSONALIZED BOOKLET TO BAG
+    ================================== */
+
+    function addPersonalizedBooklet(name, price, image) {
+
+        const brideName = brideInput.value.trim();
+        const groomName = groomInput.value.trim();
+        const nikkahDate = dateInput.value;
+
+        if (!brideName) {
+            alert("Please enter the bride's full name.");
+            brideInput.focus();
+            return;
+        }
+
+        if (!groomName) {
+            alert("Please enter the groom's full name.");
+            groomInput.focus();
+            return;
+        }
+
+        if (!nikkahDate) {
+            alert("Please select the Nikkah date.");
+            dateInput.focus();
+            return;
+        }
+
+        const personalization = {
+            brideName: brideName,
+            groomName: groomName,
+            nikkahDate: nikkahDate,
+            nikkahLocation: locationInput.value.trim(),
+            specialMessage: messageInput.value.trim()
+        };
+
+        if (typeof window.addToBag !== "function") {
+            alert("Shopping Bag is not available. Please refresh the page and try again.");
+            return;
+        }
+
+        window.addToBag(
+            name,
+            price,
+            image,
+            personalization
+        );
+    }
+
+    updateBookletPreview();
+
+    </script>
+
 </body>
 </html>
-```
