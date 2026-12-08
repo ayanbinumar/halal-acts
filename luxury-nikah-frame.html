@@ -1,0 +1,670 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Luxury Nikah Frame | HALAL ACTS</title>
+<meta name="description" content="Personalized Luxury Nikah Frame by HALAL ACTS.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--cream:#faf4e7;
+--green:#102c1d;
+--dark:#071b11;
+--gold:#c5a05e;
+--light-gold:#e4d5b8;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:var(--cream);
+color:var(--green);
+font-family:'Montserrat',sans-serif;
+}
+
+header{
+background:var(--dark);
+color:white;
+padding:18px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:15px;
+}
+
+.logo{
+color:white;
+text-decoration:none;
+font-family:'Cormorant Garamond',serif;
+font-size:30px;
+letter-spacing:2px;
+font-weight:600;
+}
+
+.header-links{
+display:flex;
+align-items:center;
+gap:22px;
+}
+
+.header-links a,.bag-button{
+color:white;
+text-decoration:none;
+font-size:11px;
+letter-spacing:1px;
+}
+
+.bag-button{
+background:transparent;
+border:1px solid var(--gold);
+padding:10px 16px;
+cursor:pointer;
+}
+
+.luxury-banner{
+min-height:390px;
+background:
+radial-gradient(circle at 80% 45%,#365b46 0%,transparent 35%),
+linear-gradient(120deg,#071b11,#173d2e);
+display:flex;
+align-items:center;
+padding:65px 9%;
+color:white;
+}
+
+.banner-content{max-width:600px}
+
+.banner-small{
+color:#e4d5b8;
+font-size:11px;
+letter-spacing:4px;
+margin-bottom:18px;
+}
+
+.banner-content h1{
+font-family:'Cormorant Garamond',serif;
+font-size:clamp(42px,6vw,68px);
+font-weight:500;
+line-height:1;
+margin:0 0 18px;
+}
+
+.banner-content p{
+color:#f2e8d5;
+font-size:12px;
+letter-spacing:2px;
+line-height:2;
+}
+
+.banner-line{
+width:75px;
+height:2px;
+background:var(--gold);
+margin-top:25px;
+}
+
+.hero{
+text-align:center;
+padding:45px 20px 20px;
+}
+
+.hero h1{
+font-family:'Cormorant Garamond',serif;
+font-size:44px;
+margin:0 0 10px;
+}
+
+.hero p{
+color:#806b48;
+font-size:11px;
+letter-spacing:2px;
+}
+
+.section{
+max-width:1100px;
+margin:35px auto;
+padding:0 20px;
+}
+
+.product-card{
+max-width:650px;
+margin:auto;
+background:#fffdf8;
+border:1px solid var(--light-gold);
+padding:20px;
+text-align:center;
+}
+
+.main-product-image{
+width:100%;
+height:430px;
+background:linear-gradient(145deg,#f0e5d0,#d2b982,#8c7046);
+border:10px solid var(--gold);
+outline:1px solid #9d7c46;
+outline-offset:-5px;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+font-family:'Cormorant Garamond',serif;
+font-size:38px;
+color:#173b2c;
+line-height:1.3;
+padding:20px;
+}
+
+.gallery-title{
+font-size:10px;
+letter-spacing:2px;
+margin:22px 0 12px;
+color:#806b48;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(6,1fr);
+gap:10px;
+}
+
+.gallery-item{
+height:85px;
+border:1px solid var(--light-gold);
+background:linear-gradient(145deg,#f0e5d0,#d2b982,#8c7046);
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:'Cormorant Garamond',serif;
+font-size:20px;
+color:var(--green);
+cursor:pointer;
+}
+
+.gallery-item.active{
+border:2px solid var(--gold);
+}
+
+.product-category{
+color:#96723c;
+font-size:10px;
+letter-spacing:2px;
+font-weight:600;
+margin-top:25px;
+}
+
+.product-card h2{
+font-family:'Cormorant Garamond',serif;
+font-size:32px;
+margin:12px 0 5px;
+}
+
+.product-price{
+color:#806b48;
+font-size:16px;
+}
+
+.gold-button{
+width:100%;
+padding:15px;
+background:var(--green);
+color:white;
+border:1px solid var(--gold);
+cursor:pointer;
+font-family:'Montserrat',sans-serif;
+letter-spacing:1px;
+font-size:11px;
+margin-top:12px;
+}
+
+.gold-button:hover{
+background:var(--gold);
+color:var(--dark);
+}
+
+.personalization{
+background:#fffdf8;
+border:1px solid var(--light-gold);
+padding:28px;
+margin-top:55px;
+}
+
+.personalization h2{
+text-align:center;
+font-family:'Cormorant Garamond',serif;
+font-size:35px;
+margin:0 0 10px;
+}
+
+.intro{
+text-align:center;
+color:#806b48;
+font-size:12px;
+line-height:1.8;
+margin-bottom:30px;
+}
+
+.personal-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:30px;
+align-items:start;
+}
+
+.field{margin-bottom:17px}
+
+.field label{
+display:block;
+font-size:11px;
+font-weight:600;
+margin-bottom:8px;
+}
+
+.field input,.field textarea{
+width:100%;
+padding:13px;
+border:1px solid #d9c8a5;
+background:white;
+font-family:'Montserrat',sans-serif;
+font-size:13px;
+outline:none;
+}
+
+.field input:focus,.field textarea:focus{
+border-color:var(--gold);
+}
+
+.field textarea{
+min-height:85px;
+resize:vertical;
+}
+
+.preview-heading{
+text-align:center;
+font-size:11px;
+letter-spacing:2px;
+margin-bottom:15px;
+}
+
+.preview-frame{
+background:#f7f0e2;
+border:8px double var(--gold);
+outline:1px solid #b18a48;
+outline-offset:-15px;
+min-height:420px;
+padding:45px 22px;
+text-align:center;
+display:flex;
+flex-direction:column;
+justify-content:center;
+box-shadow:0 8px 25px rgba(0,0,0,.10);
+}
+
+.preview-small{
+color:#96723c;
+font-size:10px;
+letter-spacing:3px;
+margin-bottom:18px;
+}
+
+.preview-title{
+font-family:'Cormorant Garamond',serif;
+color:var(--green);
+font-size:32px;
+margin-bottom:18px;
+}
+
+.preview-names{
+font-family:'Cormorant Garamond',serif;
+font-size:27px;
+color:var(--green);
+line-height:1.4;
+overflow-wrap:anywhere;
+}
+
+.preview-and{
+font-family:'Cormorant Garamond',serif;
+font-size:20px;
+color:var(--gold);
+margin:8px 0;
+}
+
+.preview-date{
+font-family:'Cormorant Garamond',serif;
+font-size:20px;
+color:var(--green);
+margin-top:22px;
+}
+
+.preview-location{
+color:#806b48;
+font-size:11px;
+margin-top:10px;
+overflow-wrap:anywhere;
+}
+
+.preview-message{
+color:var(--green);
+font-family:'Cormorant Garamond',serif;
+font-size:17px;
+font-style:italic;
+margin-top:22px;
+overflow-wrap:anywhere;
+}
+
+.preview-footer{
+color:#96723c;
+font-size:9px;
+letter-spacing:2px;
+margin-top:28px;
+}
+
+.hint{
+font-size:10px;
+color:#806b48;
+line-height:1.7;
+margin-top:15px;
+}
+
+.bag-panel{
+position:fixed;
+top:0;
+right:0;
+width:400px;
+max-width:92%;
+height:100vh;
+background:var(--cream);
+padding:25px 20px;
+z-index:9999;
+overflow-y:auto;
+box-shadow:-5px 0 25px rgba(0,0,0,.2);
+transform:translateX(110%);
+transition:transform .4s ease;
+}
+
+.bag-panel.open{transform:translateX(0)}
+
+.close-bag{
+float:right;
+background:transparent;
+border:1px solid var(--gold);
+padding:8px 12px;
+cursor:pointer;
+}
+
+.bag-panel h2{
+font-family:'Cormorant Garamond',serif;
+font-size:28px;
+}
+
+footer{
+background:var(--dark);
+color:white;
+text-align:center;
+padding:25px;
+margin-top:60px;
+font-size:12px;
+}
+
+footer h2{
+font-family:'Cormorant Garamond',serif;
+}
+
+@media(max-width:750px){
+.personal-grid{grid-template-columns:1fr}
+.hero h1{font-size:38px}
+.main-product-image{height:320px}
+.personalization{padding:20px 15px}
+.preview-frame{min-height:370px}
+header{padding:16px 5%}
+.logo{font-size:25px}
+.luxury-banner{min-height:300px;padding:45px 7%}
+.banner-content h1{font-size:45px}
+.header-links{gap:12px}
+.gallery{grid-template-columns:repeat(3,1fr)}
+.gallery-item{height:75px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="index.html" class="logo">HALAL ACTS</a>
+
+<div class="header-links">
+<a href="index.html">HOME</a>
+<a href="collections.html">COLLECTIONS</a>
+<button class="bag-button" onclick="showBag()">
+BAG (<span id="bag-count">0</span>)
+</button>
+</div>
+</header>
+
+<section class="luxury-banner">
+<div class="banner-content">
+<div class="banner-small">HALAL ACTS EXCLUSIVE</div>
+<h1>Luxury Nikah Frame</h1>
+<p>AN ELEGANT KEEPSAKE FOR YOUR FOREVER STORY</p>
+<div class="banner-line"></div>
+</div>
+</section>
+
+<section class="hero">
+<h1>Made Just for You</h1>
+<p>PERSONALIZED WITH LOVE & BLESSINGS</p>
+</section>
+
+<main class="section">
+
+<article class="product-card">
+
+<div class="main-product-image" id="main-product-image">
+Nikah<br>Mubarak
+</div>
+
+<p class="gallery-title">EXPLORE DESIGNS</p>
+
+<div class="gallery">
+
+<button class="gallery-item active" type="button" onclick="changeImage(1,this)">01</button>
+<button class="gallery-item" type="button" onclick="changeImage(2,this)">02</button>
+<button class="gallery-item" type="button" onclick="changeImage(3,this)">03</button>
+<button class="gallery-item" type="button" onclick="changeImage(4,this)">04</button>
+<button class="gallery-item" type="button" onclick="changeImage(5,this)">05</button>
+<button class="gallery-item" type="button" onclick="changeImage(6,this)">06</button>
+
+</div>
+
+<p class="product-category">CATEGORY: LUXURY NIKAH FRAME</p>
+
+<h2>Luxury Nikah Frame</h2>
+
+<p class="product-price">Rs. 4,000</p>
+
+<button class="gold-button" onclick="addPersonalizedProduct()">
+PERSONALIZE & ADD TO BAG
+</button>
+
+</article>
+
+<section class="personalization" id="personalization">
+
+<h2>Personalization Studio</h2>
+
+<p class="intro">
+Make your Luxury Nikah Frame truly yours.<br>
+Enter your details and see your design preview update live.
+</p>
+
+<div class="personal-grid">
+
+<div>
+
+<div class="field">
+<label for="bride-name">Bride Full Name *</label>
+<input id="bride-name" type="text" maxlength="60" placeholder="Enter bride's full name">
+</div>
+
+<div class="field">
+<label for="groom-name">Groom Full Name *</label>
+<input id="groom-name" type="text" maxlength="60" placeholder="Enter groom's full name">
+</div>
+
+<div class="field">
+<label for="nikkah-date">Nikkah Date *</label>
+<input id="nikkah-date" type="date">
+</div>
+
+<div class="field">
+<label for="nikkah-location">Nikkah Location</label>
+<input id="nikkah-location" type="text" maxlength="100" placeholder="Enter Nikkah location">
+</div>
+
+<div class="field">
+<label for="special-message">Special Message</label>
+<textarea id="special-message" maxlength="180" placeholder="Write your special message"></textarea>
+</div>
+
+<p class="hint">
+* Bride and Groom names and Nikkah date are required.
+Please check your spelling before adding the frame to your bag.
+</p>
+
+</div>
+
+<div>
+
+<p class="preview-heading">YOUR LIVE DESIGN PREVIEW</p>
+
+<div class="preview-frame">
+
+<div class="preview-small">HALAL ACTS PRESENTS</div>
+<div class="preview-title">Nikkah Mubarak</div>
+
+<div class="preview-names" id="preview-bride">Bride's Name</div>
+<div class="preview-and">&</div>
+<div class="preview-names" id="preview-groom">Groom's Name</div>
+
+<div class="preview-date" id="preview-date">Nikkah Date</div>
+<div class="preview-location" id="preview-location">Nikkah Location</div>
+<div class="preview-message" id="preview-message">Your special message</div>
+
+<div class="preview-footer">WHERE LOVE MEETS BLESSINGS</div>
+
+</div>
+
+<p class="hint">
+This is a digital preview. Final printing and layout may have slight differences.
+</p>
+
+</div>
+</div>
+</section>
+</main>
+
+<div class="bag-panel" id="bag-panel">
+<button class="close-bag" onclick="closeBag()">CLOSE ×</button>
+<h2>Your Shopping Bag</h2>
+<div id="bag-message">Your bag is currently empty.</div>
+</div>
+
+<footer>
+<h2>HALAL ACTS</h2>
+<p>Where Love Meets Blessings</p>
+<p>© 2026 HALAL ACTS. All rights reserved.</p>
+</footer>
+
+<script src="./script.js"></script>
+
+<script>
+let selectedImage=1;
+
+function changeImage(number,button){
+selectedImage=number;
+
+document.querySelectorAll(".gallery-item").forEach(item=>{
+item.classList.remove("active");
+});
+
+button.classList.add("active");
+
+const mainImage=document.getElementById("main-product-image");
+
+mainImage.textContent="Nikah Mubarak - Design "+number;
+
+// Future Admin Panel integration:
+// Uploaded product image will replace this placeholder.
+// Product price will remain Rs. 4,000.
+}
+
+function getPersonalization(){
+return {
+brideName:document.getElementById("bride-name").value.trim(),
+groomName:document.getElementById("groom-name").value.trim(),
+nikkahDate:document.getElementById("nikkah-date").value,
+nikkahLocation:document.getElementById("nikkah-location").value.trim(),
+specialMessage:document.getElementById("special-message").value.trim(),
+selectedDesign:"Design "+selectedImage
+};
+}
+
+function addPersonalizedProduct(){
+
+const details=getPersonalization();
+
+if(!details.brideName || !details.groomName || !details.nikkahDate){
+alert("Please enter Bride Name, Groom Name and Nikkah Date first.");
+document.getElementById("personalization").scrollIntoView({behavior:"smooth"});
+return;
+}
+
+if(typeof window.addToBag!=="function"){
+alert("Shopping bag is not ready. Please refresh the page.");
+return;
+}
+
+window.addToBag("Luxury Nikah Frame",4000,"",details);
+}
+
+function updatePreview(){
+
+const bride=document.getElementById("bride-name").value.trim();
+const groom=document.getElementById("groom-name").value.trim();
+const date=document.getElementById("nikkah-date").value;
+const location=document.getElementById("nikkah-location").value.trim();
+const message=document.getElementById("special-message").value.trim();
+
+document.getElementById("preview-bride").textContent=bride||"Bride's Name";
+document.getElementById("preview-groom").textContent=groom||"Groom's Name";
+
+if(date){
+const parts=date.split("-");
+document.getElementById("preview-date").textContent=
+new Date(Number(parts[0]),Number(parts[1])-1,Number(parts[2]))
+.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+}else{
+document.getElementById("preview-date").textContent="Nikkah Date";
+}
+
+document.getElementById("preview-location").textContent=location||"Nikkah Location";
+document.getElementById("preview-message").textContent=message||"Your special message";
+}
+
+["bride-name","groom-name","nikkah-date","nikkah-location","special-message"].forEach(id=>{
+document.getElementById(id).addEventListener("input",updatePreview);
+document.getElementById(id).addEventListener("change",updatePreview);
+});
+
+updatePreview();
+</script>
+
+</body>
+</html>

@@ -1,12 +1,15 @@
 
 // =======================================
-// HALAL ACTS - SHOPPING BAG
-// PERSONALIZATION ENABLED
+// HALAL ACTS - SHOPPING BAG + IMAGE VIEWER
+// PERSONALIZATION AND DESIGN ENABLED
 // =======================================
 
 "use strict";
 
+// =======================================
 // LOAD SAVED CART
+// =======================================
+
 let cart = [];
 
 try {
@@ -27,7 +30,10 @@ try {
 }
 
 
+// =======================================
 // SAFE HTML
+// =======================================
+
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, function(char) {
         return {
@@ -41,7 +47,10 @@ function escapeHTML(value) {
 }
 
 
+// =======================================
 // SAVE CART
+// =======================================
+
 function saveCart() {
     try {
         localStorage.setItem(
@@ -54,7 +63,10 @@ function saveCart() {
 }
 
 
+// =======================================
 // UPDATE BAG COUNT
+// =======================================
+
 function updateBag() {
     const count = document.getElementById("bag-count");
 
@@ -71,7 +83,10 @@ function updateBag() {
 }
 
 
+// =======================================
 // OPEN BAG
+// =======================================
+
 function showBag() {
     const bag = document.getElementById("bag-panel");
 
@@ -82,7 +97,10 @@ function showBag() {
 }
 
 
+// =======================================
 // CLOSE BAG
+// =======================================
+
 function closeBag() {
     const bag = document.getElementById("bag-panel");
 
@@ -92,21 +110,22 @@ function closeBag() {
 }
 
 
+// =======================================
 // ADD PRODUCT
+// =======================================
+
 function addToBag(name, price, image, personalization = null) {
 
-    const details = personalization &&
-        typeof personalization === "object"
-        ? {
-            brideName: String(personalization.brideName || "").trim(),
-            groomName: String(personalization.groomName || "").trim(),
-            nikkahDate: String(personalization.nikkahDate || ""),
-            nikkahLocation: String(personalization.nikkahLocation || "").trim(),
-            specialMessage: String(personalization.specialMessage || "").trim()
-        }
-        : null;
+    let details = null;
 
-    // Match only products with identical personalization
+    if (personalization && typeof personalization === "object") {
+        details = {};
+
+        Object.entries(personalization).forEach(([key, value]) => {
+            details[key] = String(value ?? "").trim();
+        });
+    }
+
     const existing = cart.find(item =>
         item.name === name &&
         JSON.stringify(item.personalization || null) ===
@@ -130,7 +149,10 @@ function addToBag(name, price, image, personalization = null) {
 }
 
 
+// =======================================
 // CHANGE QUANTITY
+// =======================================
+
 function changeQuantity(index, amount) {
     if (!cart[index]) return;
 
@@ -146,7 +168,10 @@ function changeQuantity(index, amount) {
 }
 
 
+// =======================================
 // CLEAR BAG
+// =======================================
+
 function clearBag() {
     cart = [];
     updateBag();
@@ -154,7 +179,10 @@ function clearBag() {
 }
 
 
+// =======================================
 // CHECKOUT
+// =======================================
+
 function goToCheckout() {
     if (cart.length === 0) {
         alert("Your shopping bag is empty.");
@@ -165,9 +193,33 @@ function goToCheckout() {
 }
 
 
-// DISPLAY PERSONALIZATION
+// =======================================
+// DISPLAY PERSONALIZATION AND DESIGN
+// =======================================
+
 function personalizationHTML(details) {
     if (!details) return "";
+
+    const labels = {
+        brideName: "Bride",
+        groomName: "Groom",
+        nikkahDate: "Nikah Date",
+        nikkahLocation: "Location",
+        specialMessage: "Special Message",
+        Design: "Selected Design"
+    };
+
+    const rows = Object.entries(details)
+        .filter(([key, value]) => value !== "")
+        .map(([key, value]) => `
+            <div>
+                <strong>${escapeHTML(labels[key] || key)}:</strong>
+                ${escapeHTML(value)}
+            </div>
+        `)
+        .join("");
+
+    if (!rows) return "";
 
     return `
         <div style="
@@ -176,18 +228,17 @@ function personalizationHTML(details) {
             margin-top:8px;
             color:#806b48;
         ">
-            <strong>Personalized Details</strong><br>
-            Bride: ${escapeHTML(details.brideName)}<br>
-            Groom: ${escapeHTML(details.groomName)}<br>
-            Nikkah Date: ${escapeHTML(details.nikkahDate)}<br>
-            Location: ${escapeHTML(details.nikkahLocation || "Not provided")}<br>
-            Special Message: ${escapeHTML(details.specialMessage || "Not provided")}
+            <strong>Product Details</strong>
+            ${rows}
         </div>
     `;
 }
 
 
+// =======================================
 // DISPLAY SHOPPING BAG
+// =======================================
+
 function renderBag() {
     const message = document.getElementById("bag-message");
 
@@ -208,13 +259,17 @@ function renderBag() {
 
         total += price * quantity;
 
+        const imageHTML = item.image
+            ? `<img
+                src="${escapeHTML(item.image)}"
+                alt="${escapeHTML(item.name)}"
+            >`
+            : "";
+
         return `
             <div class="bag-item">
 
-                <img
-                    src="${escapeHTML(item.image || "")}"
-                    alt="${escapeHTML(item.name)}"
-                >
+                ${imageHTML}
 
                 <div class="bag-item-details">
 
@@ -293,7 +348,380 @@ function renderBag() {
 }
 
 
+// =======================================
+// IMAGE VIEWER STYLES
+// =======================================
+
+function addImageViewerStyles() {
+    if (document.getElementById("halal-image-viewer-styles")) return;
+
+    const style = document.createElement("style");
+    style.id = "halal-image-viewer-styles";
+
+    style.textContent = `
+        .gallery-main img,
+        .main-image img,
+        .main-product-image img,
+        .product-main-image img,
+        .art-image img,
+        .file-design img {
+            cursor: zoom-in;
+        }
+
+        #halal-image-viewer {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            background: rgba(0,0,0,.94);
+            align-items: center;
+            justify-content: center;
+            padding: 65px 55px;
+        }
+
+        #halal-image-viewer.open {
+            display: flex;
+        }
+
+        #halal-image-viewer .viewer-image {
+            max-width: 100%;
+            max-height: 85vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            cursor: zoom-in;
+            transition: transform .25s ease;
+        }
+
+        #halal-image-viewer .viewer-image.zoomed {
+            transform: scale(1.7);
+            cursor: zoom-out;
+        }
+
+        #halal-image-viewer .viewer-close,
+        #halal-image-viewer .viewer-prev,
+        #halal-image-viewer .viewer-next {
+            position: absolute;
+            border: 1px solid #c5a05e;
+            background: #102c1d;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #halal-image-viewer .viewer-close {
+            top: 18px;
+            right: 20px;
+            width: 43px;
+            height: 43px;
+            font-size: 25px;
+        }
+
+        #halal-image-viewer .viewer-prev,
+        #halal-image-viewer .viewer-next {
+            top: 50%;
+            width: 43px;
+            height: 43px;
+            font-size: 25px;
+            transform: translateY(-50%);
+        }
+
+        #halal-image-viewer .viewer-prev {
+            left: 12px;
+        }
+
+        #halal-image-viewer .viewer-next {
+            right: 12px;
+        }
+
+        #halal-image-viewer .viewer-caption {
+            position: absolute;
+            bottom: 18px;
+            left: 15px;
+            right: 15px;
+            color: white;
+            text-align: center;
+            font-family: Montserrat, sans-serif;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        @media(max-width:600px) {
+            #halal-image-viewer {
+                padding: 65px 42px;
+            }
+
+            #halal-image-viewer .viewer-image {
+                max-height: 78vh;
+            }
+
+            #halal-image-viewer .viewer-prev {
+                left: 4px;
+            }
+
+            #halal-image-viewer .viewer-next {
+                right: 4px;
+            }
+        }
+    `;
+
+    document.head.appendChild(style);
+}
+
+
+// =======================================
+// CREATE IMAGE VIEWER
+// =======================================
+
+let viewerImages = [];
+let viewerIndex = 0;
+
+function createImageViewer() {
+    if (document.getElementById("halal-image-viewer")) return;
+
+    const viewer = document.createElement("div");
+    viewer.id = "halal-image-viewer";
+
+    viewer.innerHTML = `
+        <button type="button" class="viewer-close" aria-label="Close">×</button>
+        <button type="button" class="viewer-prev" aria-label="Previous image">‹</button>
+        <img class="viewer-image" alt="Product image">
+        <button type="button" class="viewer-next" aria-label="Next image">›</button>
+        <div class="viewer-caption"></div>
+    `;
+
+    document.body.appendChild(viewer);
+
+    viewer.querySelector(".viewer-close").addEventListener("click", closeImageViewer);
+
+    viewer.querySelector(".viewer-prev").addEventListener("click", function(event) {
+        event.stopPropagation();
+        showViewerImage(viewerIndex - 1);
+    });
+
+    viewer.querySelector(".viewer-next").addEventListener("click", function(event) {
+        event.stopPropagation();
+        showViewerImage(viewerIndex + 1);
+    });
+
+    viewer.querySelector(".viewer-image").addEventListener("click", function() {
+        this.classList.toggle("zoomed");
+    });
+
+    viewer.addEventListener("click", function(event) {
+        if (event.target === viewer) {
+            closeImageViewer();
+        }
+    });
+}
+
+
+// =======================================
+// GET IMAGE SOURCE
+// =======================================
+
+function getImageSource(element) {
+    if (!element) return "";
+
+    if (element.tagName === "IMG") {
+        return element.currentSrc || element.src || "";
+    }
+
+    const image = element.querySelector("img");
+
+    if (image) {
+        return image.currentSrc || image.src || "";
+    }
+
+    const dataSource = element.getAttribute("data-image-url");
+
+    if (dataSource) return dataSource;
+
+    const background = window.getComputedStyle(element).backgroundImage;
+    const match = background.match(/url\(["']?(.*?)["']?\)/);
+
+    if (match && match[1]) {
+        return match[1];
+    }
+
+    return "";
+}
+
+
+// =======================================
+// COLLECT IMAGES FROM SAME PRODUCT
+// =======================================
+
+function getProductImages(element, selectedSource) {
+    const product = element.closest("article, .product, .product-card") ||
+        element.parentElement ||
+        document;
+
+    const sources = [];
+
+    function addSource(source, alt) {
+        if (!source) return;
+
+        if (!sources.some(item => item.src === source)) {
+            sources.push({
+                src: source,
+                alt: alt || "HALAL ACTS Product"
+            });
+        }
+    }
+
+    product.querySelectorAll("img").forEach(image => {
+        addSource(
+            image.currentSrc || image.src,
+            image.alt
+        );
+    });
+
+    product.querySelectorAll("[data-image-url]").forEach(item => {
+        addSource(
+            item.getAttribute("data-image-url"),
+            item.getAttribute("aria-label")
+        );
+    });
+
+    addSource(selectedSource, "HALAL ACTS Product");
+
+    return sources;
+}
+
+
+// =======================================
+// OPEN IMAGE VIEWER
+// =======================================
+
+function openImageViewer(element, source) {
+    if (!source) return;
+
+    createImageViewer();
+
+    viewerImages = getProductImages(element, source);
+
+    viewerIndex = viewerImages.findIndex(item => item.src === source);
+
+    if (viewerIndex < 0) viewerIndex = 0;
+
+    showViewerImage(viewerIndex);
+
+    document.getElementById("halal-image-viewer").classList.add("open");
+    document.body.style.overflow = "hidden";
+}
+
+
+// =======================================
+// SHOW SELECTED IMAGE
+// =======================================
+
+function showViewerImage(index) {
+    if (!viewerImages.length) return;
+
+    viewerIndex =
+        (index + viewerImages.length) % viewerImages.length;
+
+    const viewer = document.getElementById("halal-image-viewer");
+
+    if (!viewer) return;
+
+    const image = viewer.querySelector(".viewer-image");
+
+    image.classList.remove("zoomed");
+    image.src = viewerImages[viewerIndex].src;
+    image.alt = viewerImages[viewerIndex].alt;
+
+    viewer.querySelector(".viewer-caption").textContent =
+        `${viewerIndex + 1} / ${viewerImages.length}`;
+
+    viewer.querySelector(".viewer-prev").style.display =
+        viewerImages.length > 1 ? "flex" : "none";
+
+    viewer.querySelector(".viewer-next").style.display =
+        viewerImages.length > 1 ? "flex" : "none";
+}
+
+
+// =======================================
+// CLOSE IMAGE VIEWER
+// =======================================
+
+function closeImageViewer() {
+    const viewer = document.getElementById("halal-image-viewer");
+
+    if (viewer) {
+        viewer.classList.remove("open");
+        viewer.querySelector(".viewer-image").classList.remove("zoomed");
+    }
+
+    document.body.style.overflow = "";
+}
+
+
+// =======================================
+// IMAGE VIEWER CLICK EVENTS
+// =======================================
+
+function setupImageViewer() {
+    addImageViewerStyles();
+    createImageViewer();
+
+    document.addEventListener("click", function(event) {
+
+        const thumbnail = event.target.closest(
+            ".thumbnail, .gallery-item, .product-thumb, .gallery button"
+        );
+
+        if (thumbnail) {
+            const thumbnailImage = getImageSource(thumbnail);
+
+            if (thumbnailImage) {
+                openImageViewer(thumbnail, thumbnailImage);
+            }
+
+            return;
+        }
+
+        const mainImage = event.target.closest(
+            ".gallery-main, .main-image, .main-product-image, .product-main-image, .art-image, .file-design"
+        );
+
+        if (!mainImage) return;
+
+        const source = getImageSource(mainImage);
+
+        if (source) {
+            openImageViewer(mainImage, source);
+        }
+    });
+
+    document.addEventListener("keydown", function(event) {
+        const viewer = document.getElementById("halal-image-viewer");
+
+        if (!viewer || !viewer.classList.contains("open")) return;
+
+        if (event.key === "Escape") {
+            closeImageViewer();
+        }
+
+        if (event.key === "ArrowRight") {
+            showViewerImage(viewerIndex + 1);
+        }
+
+        if (event.key === "ArrowLeft") {
+            showViewerImage(viewerIndex - 1);
+        }
+    });
+}
+
+
+// =======================================
 // MAKE FUNCTIONS AVAILABLE TO HTML
+// =======================================
+
 window.addToBag = addToBag;
 window.showBag = showBag;
 window.closeBag = closeBag;
@@ -302,8 +730,12 @@ window.clearBag = clearBag;
 window.goToCheckout = goToCheckout;
 
 
-// LOAD BAG WHEN PAGE OPENS
+// =======================================
+// LOAD WHEN PAGE OPENS
+// =======================================
+
 document.addEventListener("DOMContentLoaded", function() {
     updateBag();
     renderBag();
+    setupImageViewer();
 });

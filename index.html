@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,7 +8,7 @@
 
     <title>HALAL ACTS | Where Love Meets Blessings</title>
 
-    <meta name="description" content="Beautiful Art Frames, Nikkah Frames and Nikkah Booklets by HALAL ACTS.">
+    <meta name="description" content="Explore Nikah Frames, Nikah Boxes, Nikah Accessories, Abstract Art, Islamic Calligraphy and more by HALAL ACTS.">
 
     <link rel="stylesheet" href="./style.css">
 
@@ -33,6 +33,86 @@
             object-fit: contain;
             margin: 0 auto;
         }
+
+        .banner-explore {
+            display: inline-block;
+            margin-top: 25px;
+            text-decoration: none;
+        }
+
+        .new-collection-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .new-collection-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 210px;
+            padding: 25px 15px;
+            text-align: center;
+            text-decoration: none;
+            background: #fffdf8;
+            border: 1px solid #e4d5b8;
+            transition: 0.3s ease;
+        }
+
+        .new-collection-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.10);
+        }
+
+        .category-number {
+            color: #c5a05e;
+            font-size: 11px;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .new-collection-card h3 {
+            color: #102c1d;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            font-weight: 600;
+            margin: 0 0 18px;
+        }
+
+        .new-collection-card span:last-child {
+            color: #806b48;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            border-bottom: 1px solid #c5a05e;
+            padding-bottom: 5px;
+        }
+
+        @media(max-width: 750px) {
+            .new-collection-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 13px;
+                padding: 0 12px;
+            }
+
+            .new-collection-card {
+                min-height: 175px;
+                padding: 18px 10px;
+            }
+
+            .new-collection-card h3 {
+                font-size: 22px;
+            }
+        }
+
+        @media(max-width: 430px) {
+            .new-collection-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 
@@ -45,7 +125,7 @@
 
         <nav>
             <a href="index.html">HOME</a>
-            <a href="#collections">COLLECTIONS</a>
+            <a href="collections.html">COLLECTIONS</a>
             <a href="#about">ABOUT</a>
             <a href="#contact">CONTACT</a>
         </nav>
@@ -67,36 +147,72 @@
                 class="main-banner"
             >
 
-            <a href="#collections" class="gold-button">
+            <a href="collections.html" class="gold-button banner-explore">
                 EXPLORE COLLECTIONS
             </a>
 
         </section>
 
-        <!-- COLLECTIONS -->
+        <!-- NINE COLLECTIONS -->
         <section class="collections" id="collections">
 
             <p class="eyebrow">DISCOVER OUR COLLECTIONS</p>
 
             <h2>Explore Our Collections</h2>
 
-            <div class="collection-grid">
+            <div class="new-collection-grid">
 
-                <a href="art-frames.html" class="collection-card">
-                    <div class="collection-image art-image"></div>
-                    <h3>Art Frames</h3>
+                <a href="nikkah-frames.html" class="new-collection-card">
+                    <span class="category-number">01</span>
+                    <h3>Nikah Frame</h3>
                     <span>EXPLORE COLLECTION</span>
                 </a>
 
-                <a href="nikkah-frames.html" class="collection-card">
-                    <div class="collection-image nikkah-image"></div>
-                    <h3>Nikkah Frames</h3>
+                <a href="luxury-nikah-frame.html" class="new-collection-card">
+                    <span class="category-number">02</span>
+                    <h3>Luxury Nikah Frame</h3>
                     <span>EXPLORE COLLECTION</span>
                 </a>
 
-                <a href="nikkah-booklets.html" class="collection-card">
-                    <div class="collection-image booklet-image"></div>
-                    <h3>Nikkah Booklets</h3>
+                <a href="nikah-box.html" class="new-collection-card">
+                    <span class="category-number">03</span>
+                    <h3>Nikah Box</h3>
+                    <span>EXPLORE COLLECTION</span>
+                </a>
+
+                <a href="luxury-nikah-box.html" class="new-collection-card">
+                    <span class="category-number">04</span>
+                    <h3>Luxury Nikah Box</h3>
+                    <span>EXPLORE COLLECTION</span>
+                </a>
+
+                <a href="nikah-accessories.html" class="new-collection-card">
+                    <span class="category-number">05</span>
+                    <h3>Nikah Accessories</h3>
+                    <span>EXPLORE COLLECTION</span>
+                </a>
+
+                <a href="abstract-art.html" class="new-collection-card">
+                    <span class="category-number">06</span>
+                    <h3>Abstract Art</h3>
+                    <span>EXPLORE COLLECTION</span>
+                </a>
+
+                <a href="islamic-calligraphy.html" class="new-collection-card">
+                    <span class="category-number">07</span>
+                    <h3>Islamic Calligraphy Frames</h3>
+                    <span>EXPLORE COLLECTION</span>
+                </a>
+
+                <a href="birthday-anniversary.html" class="new-collection-card">
+                    <span class="category-number">08</span>
+                    <h3>Birthday / Anniversary Frames</h3>
+                    <span>EXPLORE COLLECTION</span>
+                </a>
+
+                <a href="nikah-file.html" class="new-collection-card">
+                    <span class="category-number">09</span>
+                    <h3>Nikah File</h3>
                     <span>EXPLORE COLLECTION</span>
                 </a>
 
@@ -128,7 +244,10 @@
 
         <p>Where Love Meets Blessings</p>
 
-        <p>Art Frames • Nikkah Frames • Nikkah Booklets</p>
+        <p>
+            Nikah Frames • Nikah Boxes • Nikah Accessories •
+            Abstract Art • Islamic Calligraphy • Nikah Files
+        </p>
 
         <p class="copyright">
             © 2026 HALAL ACTS. All rights reserved.
@@ -156,4 +275,3 @@
 
 </body>
 </html>
-```
