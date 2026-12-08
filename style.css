@@ -1,4 +1,4 @@
-```css
+
 /* ==================================
    HALAL ACTS - LUXURY WEBSITE
    Cream | Champagne Gold | Dark Green
@@ -30,7 +30,9 @@ body {
     font-family: 'Montserrat', sans-serif;
 }
 
-/* HEADER */
+/* ==================================
+   HEADER
+================================== */
 
 .header {
     width: 100%;
@@ -74,7 +76,9 @@ nav a:hover {
     color: var(--gold);
 }
 
-/* SHOPPING BAG */
+/* ==================================
+   SHOPPING BAG BUTTON
+================================== */
 
 .bag-button {
     background: transparent;
@@ -92,7 +96,9 @@ nav a:hover {
     color: white;
 }
 
-/* MAIN BANNER */
+/* ==================================
+   MAIN BANNER
+================================== */
 
 .banner-section {
     width: 100%;
@@ -112,7 +118,9 @@ nav a:hover {
     margin: 0 auto;
 }
 
-/* BUTTON */
+/* ==================================
+   BUTTON
+================================== */
 
 .gold-button {
     display: inline-block;
@@ -132,7 +140,9 @@ nav a:hover {
     color: var(--dark-green);
 }
 
-/* COLLECTIONS */
+/* ==================================
+   COLLECTIONS
+================================== */
 
 .collections {
     padding: 95px 6%;
@@ -181,7 +191,9 @@ nav a:hover {
     border-color: var(--gold);
 }
 
-/* COLLECTION IMAGES */
+/* ==================================
+   COLLECTION IMAGES
+================================== */
 
 .collection-image {
     width: 100%;
@@ -215,7 +227,9 @@ nav a:hover {
     background-image: url("./images/nikkah-booklets.jpg.jpg");
 }
 
-/* COLLECTION TITLES */
+/* ==================================
+   COLLECTION TITLES
+================================== */
 
 .collection-card h3 {
     font-family: 'Cormorant Garamond', serif;
@@ -233,7 +247,9 @@ nav a:hover {
     padding-bottom: 5px;
 }
 
-/* ABOUT SECTION */
+/* ==================================
+   ABOUT SECTION
+================================== */
 
 .about {
     position: relative;
@@ -275,7 +291,9 @@ nav a:hover {
     color: #625644;
 }
 
-/* CONTACT / FOOTER */
+/* ==================================
+   CONTACT / FOOTER
+================================== */
 
 footer {
     position: relative;
@@ -321,23 +339,37 @@ footer p {
     font-size: 11px;
 }
 
-/* SHOPPING BAG PANEL */
+/* ==================================
+   SHOPPING BAG PANEL
+================================== */
 
 .bag-panel {
     display: none;
     position: fixed;
     top: 0;
     right: 0;
-    width: min(400px, 100%);
+
+    width: 400px;
+    max-width: 90%;
     height: 100vh;
-    background: var(--cream);
-    padding: 30px;
-    z-index: 500;
-    box-shadow: -5px 0 30px #0002;
+    height: 100dvh;
+
+    background-color: #faf4e7 !important;
+    opacity: 1;
+
+    padding: 30px 22px;
+    z-index: 99999;
+    overflow-y: auto;
+
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.2);
+
+    transform: translateX(110%);
+    transition: transform 0.4s ease;
 }
 
 .bag-panel.open {
     display: block;
+    transform: translateX(0);
 }
 
 .close-button {
@@ -346,6 +378,7 @@ footer p {
     border: none;
     color: var(--green);
     cursor: pointer;
+    font-size: 14px;
 }
 
 .bag-panel h2 {
@@ -356,7 +389,63 @@ footer p {
     margin-bottom: 20px;
 }
 
-/* MOBILE DESIGN */
+/* BAG PRODUCTS */
+
+.bag-item {
+    display: flex;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--gold);
+}
+
+.bag-item img {
+    width: 95px;
+    height: 110px;
+    object-fit: cover;
+}
+
+.bag-item-details {
+    flex: 1;
+}
+
+.bag-item-details h3 {
+    color: var(--green);
+    font-family: 'Cormorant Garamond', serif;
+    margin: 0 0 8px;
+}
+
+.bag-item-details p {
+    color: var(--dark-gold);
+}
+
+/* QUANTITY CONTROLS */
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quantity-controls button {
+    background: var(--green);
+    color: #fff;
+    border: none;
+    padding: 5px 12px;
+    cursor: pointer;
+}
+
+/* BAG TOTAL */
+
+.bag-total {
+    margin-top: 25px;
+    color: var(--green);
+    border-top: 1px solid var(--gold);
+    padding-top: 15px;
+}
+
+/* ==================================
+   MOBILE DESIGN
+================================== */
 
 @media (max-width: 768px) {
 
@@ -421,164 +510,10 @@ footer p {
     footer h2 {
         font-size: 36px;
     }
-}
-```
-/* SLIDING SHOPPING BAG */
 
-.bag-panel {
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: 400px;
-    max-width: 90%;
-    height: 100vh;
-    background: #faf4e7;
-    padding: 30px 22px;
-    z-index: 9999;
-    overflow-y: auto;
-    box-shadow: -5px 0 25px rgba(0,0,0,0.2);
-
-    transform: translateX(110%);
-    transition: transform 0.4s ease;
-}
-
-.bag-panel.open {
-    transform: translateX(0);
-}
-
-.bag-item {
-    display: flex;
-    gap: 15px;
-    padding: 18px 0;
-    border-bottom: 1px solid #c5a05e;
-}
-
-.bag-item img {
-    width: 95px;
-    height: 110px;
-    object-fit: cover;
-}
-
-.bag-item-details h3 {
-    color: #102c1d;
-    font-family: 'Cormorant Garamond', serif;
-    margin: 0 0 8px;
-}
-
-.bag-item-details p {
-    color: #9b783e;
-}
-
-.quantity-controls {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.quantity-controls button {
-    background: #102c1d;
-    color: #fff;
-    border: none;
-    padding: 5px 12px;
-    cursor: pointer;
-}
-
-.bag-total {
-    margin-top: 25px;
-    color: #102c1d;
-    border-top: 1px solid #c5a05e;
-    padding-top: 15px;
-}
-
-/* ==================================
-   HALAL ACTS - SHOPPING BAG PANEL
-================================== */
-
-.bag-panel {
-    display: none;
-    position: fixed;
-    top: 0;
-    right: 0;
-
-    width: 400px;
-    max-width: 90%;
-    height: 100vh;
-
-    background-color: #faf4e7 !important;
-    opacity: 1;
-
-    padding: 30px 22px;
-    z-index: 99999;
-    overflow-y: auto;
-
-    box-shadow: -5px 0 25px rgba(0,0,0,0.2);
-
-    transform: translateX(110%);
-    transition: transform 0.4s ease;
-}
-
-.bag-panel.open {
-    display: block;
-    transform: translateX(0);
-}
-
-.close-button {
-    float: right;
-    background: transparent;
-    border: none;
-    color: #102c1d;
-    cursor: pointer;
-    font-size: 14px;
-}
-
-.bag-panel h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 38px;
-    color: #102c1d;
-    margin-top: 60px;
-    margin-bottom: 20px;
-}
-
-.bag-item {
-    display: flex;
-    gap: 15px;
-    padding: 18px 0;
-    border-bottom: 1px solid #c5a05e;
-}
-
-.bag-item img {
-    width: 95px;
-    height: 110px;
-    object-fit: cover;
-}
-
-.bag-item-details h3 {
-    color: #102c1d;
-    font-family: 'Cormorant Garamond', serif;
-    margin: 0 0 8px;
-}
-
-.bag-item-details p {
-    color: #9b783e;
-}
-
-.quantity-controls {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.quantity-controls button {
-    background: #102c1d;
-    color: #fff;
-    border: none;
-    padding: 5px 12px;
-    cursor: pointer;
-}
-
-.bag-total {
-    margin-top: 25px;
-    color: #102c1d;
-    border-top: 1px solid #c5a05e;
-    padding-top: 15px;
+    .bag-panel {
+        width: 400px;
+        max-width: 90%;
+        padding: 25px 18px;
+    }
 }
