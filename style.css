@@ -489,3 +489,96 @@ footer p {
     border-top: 1px solid #c5a05e;
     padding-top: 15px;
 }
+
+/* ==================================
+   HALAL ACTS - SHOPPING BAG PANEL
+================================== */
+
+.bag-panel {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+
+    width: 400px;
+    max-width: 90%;
+    height: 100vh;
+
+    background-color: #faf4e7 !important;
+    opacity: 1;
+
+    padding: 30px 22px;
+    z-index: 99999;
+    overflow-y: auto;
+
+    box-shadow: -5px 0 25px rgba(0,0,0,0.2);
+
+    transform: translateX(110%);
+    transition: transform 0.4s ease;
+}
+
+.bag-panel.open {
+    display: block;
+    transform: translateX(0);
+}
+
+.close-button {
+    float: right;
+    background: transparent;
+    border: none;
+    color: #102c1d;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.bag-panel h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    color: #102c1d;
+    margin-top: 60px;
+    margin-bottom: 20px;
+}
+
+.bag-item {
+    display: flex;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #c5a05e;
+}
+
+.bag-item img {
+    width: 95px;
+    height: 110px;
+    object-fit: cover;
+}
+
+.bag-item-details h3 {
+    color: #102c1d;
+    font-family: 'Cormorant Garamond', serif;
+    margin: 0 0 8px;
+}
+
+.bag-item-details p {
+    color: #9b783e;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.quantity-controls button {
+    background: #102c1d;
+    color: #fff;
+    border: none;
+    padding: 5px 12px;
+    cursor: pointer;
+}
+
+.bag-total {
+    margin-top: 25px;
+    color: #102c1d;
+    border-top: 1px solid #c5a05e;
+    padding-top: 15px;
+}
