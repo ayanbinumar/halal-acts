@@ -1,6 +1,7 @@
 
 // =======================================
 // HALAL ACTS - SHOPPING BAG
+// PERSONALIZATION ENABLED
 // =======================================
 
 "use strict";
@@ -23,6 +24,20 @@ try {
     }
 } catch (error) {
     cart = [];
+}
+
+
+// SAFE HTML
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+    });
 }
 
 
@@ -78,9 +93,24 @@ function closeBag() {
 
 
 // ADD PRODUCT
-function addToBag(name, price, image) {
-    const existing = cart.find(
-        item => item.name === name
+function addToBag(name, price, image, personalization = null) {
+
+    const details = personalization &&
+        typeof personalization === "object"
+        ? {
+            brideName: String(personalization.brideName || "").trim(),
+            groomName: String(personalization.groomName || "").trim(),
+            nikkahDate: String(personalization.nikkahDate || ""),
+            nikkahLocation: String(personalization.nikkahLocation || "").trim(),
+            specialMessage: String(personalization.specialMessage || "").trim()
+        }
+        : null;
+
+    // Match only products with identical personalization
+    const existing = cart.find(item =>
+        item.name === name &&
+        JSON.stringify(item.personalization || null) ===
+        JSON.stringify(details)
     );
 
     if (existing) {
@@ -90,7 +120,8 @@ function addToBag(name, price, image) {
             name: name,
             price: Number(price) || 0,
             image: image || "",
-            quantity: 1
+            quantity: 1,
+            personalization: details
         });
     }
 
@@ -134,6 +165,28 @@ function goToCheckout() {
 }
 
 
+// DISPLAY PERSONALIZATION
+function personalizationHTML(details) {
+    if (!details) return "";
+
+    return `
+        <div style="
+            font-size:11px;
+            line-height:1.8;
+            margin-top:8px;
+            color:#806b48;
+        ">
+            <strong>Personalized Details</strong><br>
+            Bride: ${escapeHTML(details.brideName)}<br>
+            Groom: ${escapeHTML(details.groomName)}<br>
+            Nikkah Date: ${escapeHTML(details.nikkahDate)}<br>
+            Location: ${escapeHTML(details.nikkahLocation || "Not provided")}<br>
+            Special Message: ${escapeHTML(details.specialMessage || "Not provided")}
+        </div>
+    `;
+}
+
+
 // DISPLAY SHOPPING BAG
 function renderBag() {
     const message = document.getElementById("bag-message");
@@ -159,17 +212,19 @@ function renderBag() {
             <div class="bag-item">
 
                 <img
-                    src="${item.image}"
-                    alt="${item.name}"
+                    src="${escapeHTML(item.image || "")}"
+                    alt="${escapeHTML(item.name)}"
                 >
 
                 <div class="bag-item-details">
 
-                    <h3>${item.name}</h3>
+                    <h3>${escapeHTML(item.name)}</h3>
 
                     <p>
                         Rs. ${price.toLocaleString("en-PK")}
                     </p>
+
+                    ${personalizationHTML(item.personalization)}
 
                     <div class="quantity-controls">
 
