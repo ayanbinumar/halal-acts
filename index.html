@@ -52,15 +52,15 @@
         .new-collection-card {
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: flex-start;
             align-items: center;
-            min-height: 210px;
-            padding: 25px 15px;
             text-align: center;
             text-decoration: none;
             background: #fffdf8;
             border: 1px solid #e4d5b8;
+            overflow: hidden;
             transition: 0.3s ease;
+            padding: 0 0 22px;
         }
 
         .new-collection-card:hover {
@@ -68,11 +68,28 @@
             box-shadow: 0 10px 25px rgba(0,0,0,0.10);
         }
 
+        .category-image-wrap {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #f2e7d2, #fffdf8);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .category-cover-image {
+            display: none;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
         .category-number {
             color: #c5a05e;
             font-size: 11px;
             letter-spacing: 3px;
-            margin-bottom: 15px;
+            margin: 20px 0 12px;
         }
 
         .new-collection-card h3 {
@@ -80,7 +97,7 @@
             font-family: 'Cormorant Garamond', serif;
             font-size: 27px;
             font-weight: 600;
-            margin: 0 0 18px;
+            margin: 0 10px 18px;
         }
 
         .new-collection-card span:last-child {
@@ -98,9 +115,8 @@
                 padding: 0 12px;
             }
 
-            .new-collection-card {
-                min-height: 175px;
-                padding: 18px 10px;
+            .category-image-wrap {
+                height: 175px;
             }
 
             .new-collection-card h3 {
@@ -111,6 +127,10 @@
         @media(max-width: 430px) {
             .new-collection-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .category-image-wrap {
+                height: 230px;
             }
         }
     </style>
@@ -163,54 +183,81 @@
             <div class="new-collection-grid">
 
                 <a href="nikkah-frames.html" class="new-collection-card">
+                    <div class="category-image-wrap">
+                        <img class="category-cover-image" data-category-image="nikah-frame" alt="Nikah Frame">
+                    </div>
                     <span class="category-number">01</span>
                     <h3>Nikah Frame</h3>
                     <span>EXPLORE COLLECTION</span>
                 </a>
 
                 <a href="luxury-nikah-frame.html" class="new-collection-card">
+                    <div class="category-image-wrap">
+                        <img class="category-cover-image" data-category-image="luxury-nikah-frame" alt="Luxury Nikah Frame">
+                    </div>
                     <span class="category-number">02</span>
                     <h3>Luxury Nikah Frame</h3>
                     <span>EXPLORE COLLECTION</span>
                 </a>
 
                 <a href="nikah-box.html" class="new-collection-card">
+                    <div class="category-image-wrap">
+                        <img class="category-cover-image" data-category-image="nikah-box" alt="Nikah Box">
+                    </div>
                     <span class="category-number">03</span>
                     <h3>Nikah Box</h3>
                     <span>EXPLORE COLLECTION</span>
                 </a>
 
                 <a href="luxury-nikah-box.html" class="new-collection-card">
+                    <div class="category-image-wrap">
+                        <img class="category-cover-image" data-category-image="luxury-nikah-box" alt="Luxury Nikah Box">
+                    </div>
                     <span class="category-number">04</span>
                     <h3>Luxury Nikah Box</h3>
                     <span>EXPLORE COLLECTION</span>
                 </a>
 
                 <a href="nikah-accessories.html" class="new-collection-card">
+                    <div class="category-image-wrap">
+                        <img class="category-cover-image" data-category-image="nikah-accessories" alt="Nikah Accessories">
+                    </div>
                     <span class="category-number">05</span>
                     <h3>Nikah Accessories</h3>
                     <span>EXPLORE COLLECTION</span>
                 </a>
 
                 <a href="abstract-art.html" class="new-collection-card">
+                    <div class="category-image-wrap">
+                        <img class="category-cover-image" data-category-image="abstract-art" alt="Abstract Art">
+                    </div>
                     <span class="category-number">06</span>
                     <h3>Abstract Art</h3>
                     <span>EXPLORE COLLECTION</span>
                 </a>
 
                 <a href="islamic-calligraphy.html" class="new-collection-card">
+                    <div class="category-image-wrap">
+                        <img class="category-cover-image" data-category-image="islamic-calligraphy" alt="Islamic Calligraphy Frames">
+                    </div>
                     <span class="category-number">07</span>
                     <h3>Islamic Calligraphy Frames</h3>
                     <span>EXPLORE COLLECTION</span>
                 </a>
 
                 <a href="birthday-anniversary.html" class="new-collection-card">
+                    <div class="category-image-wrap">
+                        <img class="category-cover-image" data-category-image="birthday-anniversary" alt="Birthday and Anniversary Frames">
+                    </div>
                     <span class="category-number">08</span>
                     <h3>Birthday / Anniversary Frames</h3>
                     <span>EXPLORE COLLECTION</span>
                 </a>
 
                 <a href="nikah-file.html" class="new-collection-card">
+                    <div class="category-image-wrap">
+                        <img class="category-cover-image" data-category-image="nikah-file" alt="Nikah File">
+                    </div>
                     <span class="category-number">09</span>
                     <h3>Nikah File</h3>
                     <span>EXPLORE COLLECTION</span>
@@ -270,8 +317,65 @@
 
     </div>
 
-    <!-- JAVASCRIPT -->
+    <!-- EXISTING SHOPPING BAG JAVASCRIPT -->
     <script src="./script.js" defer></script>
+
+    <!-- LOAD CATEGORY PICTURES FROM FIRESTORE -->
+    <script type="module">
+
+        import { db } from "./firebase-config.js";
+
+        import {
+            collection,
+            getDocs
+        } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+        async function loadCategoryPictures() {
+
+            try {
+
+                const snapshot = await getDocs(
+                    collection(db, "categoryCovers")
+                );
+
+                snapshot.forEach(item => {
+
+                    const data = item.data();
+
+                    const image = document.querySelector(
+                        `[data-category-image="${item.id}"]`
+                    );
+
+                    if (image && data.imageUrl) {
+
+                        image.onload = () => {
+                            image.style.display = "block";
+                        };
+
+                        image.onerror = () => {
+                            image.style.display = "none";
+                        };
+
+                        image.src = data.imageUrl;
+
+                    }
+
+                });
+
+            } catch (error) {
+
+                console.error(
+                    "Category pictures could not load:",
+                    error
+                );
+
+            }
+
+        }
+
+        loadCategoryPictures();
+
+    </script>
 
 </body>
 </html>

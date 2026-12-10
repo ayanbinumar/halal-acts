@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HALAL ACTS | Admin Panel</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf4e7;color:#102c1d;font-family:Montserrat,sans-serif}
+header{background:#071b11;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+header h1{font:600 30px 'Cormorant Garamond',serif;letter-spacing:2px;margin:0}
+header button,.btn{background:#102c1d;color:white;border:1px solid #c5a05e;padding:12px 20px;cursor:pointer}
+main{max-width:1000px;margin:35px auto;padding:0 18px}
+h2{font:600 32px 'Cormorant Garamond',serif}
+.panel{background:white;border:1px solid #e4d5b8;padding:25px;margin:20px 0}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 16px;border:1px solid #d8c9ac;background:#fffdf8;font:14px Montserrat}
+label{font-size:12px;font-weight:600}
+button{font-family:Montserrat}
+.btn{margin:5px 0}
+.danger{background:#8b2929}
+.product{border:1px solid #e4d5b8;padding:15px;margin:12px 0;display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+.product img{width:90px;height:90px;object-fit:cover;background:#eee}
+.product-info{flex:1;min-width:180px}
+.product-info p{font-size:13px;line-height:1.6}
+#dashboard,#loginPanel{display:none}
+#message{padding:12px;background:#f2e7d2;margin:12px 0;display:none;white-space:pre-wrap;overflow-wrap:anywhere}
+.small{font-size:12px;color:#806b48;line-height:1.7}
+.upload-note{font-size:12px;color:#806b48;margin-top:-8px;margin-bottom:15px}
+@media(max-width:600px){
+header{padding:18px 5%}
+header h1{font-size:23px}
+.panel{padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>HALAL ACTS</h1>
+    <button id="logoutBtn" style="display:none">LOG OUT</button>
+</header>
+
+<main>
+
+<div id="message"></div>
+
+<section id="loginPanel" class="panel">
+    <h2>Admin Login</h2>
+    <p class="small">Login with your authorised administrator account.</p>
+
+    <form id="loginForm">
+        <label>EMAIL ADDRESS</label>
+        <input id="email" type="email" required>
+
+        <label>PASSWORD</label>
+        <input id="password" type="password" required>
+
+        <button class="btn" type="submit">LOGIN</button>
+    </form>
+</section>
+
+<section id="dashboard">
+
+    <h2>Admin Dashboard</h2>
+    <p class="small">Manage your HALAL ACTS category covers and products.</p>
+
+    <!-- CATEGORY IMAGE UPLOAD -->
+
+    <div class="panel">
+        <h2>Category Main Pictures</h2>
+        <p class="small">Select a picture from your mobile or computer.</p>
+
+        <form id="coverForm">
+
+            <label>SELECT CATEGORY</label>
+            <select id="coverCategory" required></select>
+
+            <label>UPLOAD CATEGORY PICTURE</label>
+            <input id="coverImage" type="file" accept="image/*" required>
+
+            <p class="upload-note">
+                Picture automatically compress hogi before saving.
+            </p>
+
+            <button class="btn" type="submit" id="saveCoverBtn">
+                SAVE CATEGORY PICTURE
+            </button>
+
+        </form>
+    </div>
+
+    <!-- PRODUCT FORM -->
+
+    <div class="panel">
+        <h2>Add / Edit Product</h2>
+
+        <form id="productForm">
+
+            <input type="hidden" id="productId">
+
+            <label>PRODUCT NAME</label>
+            <input id="productName" required placeholder="Enter product name">
+
+            <label>CATEGORY</label>
+            <select id="productCategory" required></select>
+
+            <label>FIXED PRICE (PKR)</label>
+            <input id="productPrice" type="number" min="1" required placeholder="Enter price">
+
+            <label>UPLOAD PRODUCT PICTURES</label>
+            <input id="productImage" type="file" accept="image/*" multiple>
+
+            <p class="upload-note">
+                Aik product ki multiple pictures select kar sakti hain.
+                Naye product ke liye kam az kam aik picture zaroor select karein.
+                Edit karte waqt nayi pictures purani pictures ke saath add hongi.
+            </p>
+
+            <label>DESCRIPTION</label>
+            <textarea id="productDescription" rows="3" placeholder="Product details"></textarea>
+
+            <button class="btn" type="submit" id="saveProductBtn">
+                ADD PRODUCT
+            </button>
+
+            <button class="btn danger" type="button" id="cancelEditBtn" style="display:none">
+                CANCEL EDIT
+            </button>
+
+        </form>
+    </div>
+
+    <!-- PRODUCT LIST -->
+
+    <div class="panel">
+        <h2>All Products</h2>
+        <div id="productList">Loading products...</div>
+    </div>
+
+</section>
+</main>
+
+<script type="module">
+
+import { auth, db } from "./firebase-config.js";
+
+import {
+    signInWithEmailAndPassword,
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+import {
+    collection,
+    addDoc,
+    getDocs,
+    getDoc,
+    doc,
+    updateDoc,
+    deleteDoc,
+    setDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+const ADMIN_UID = "rpGQUeh7NCZLIKLcoyV7jjNAGsg1";
+
+const MAX_IMAGE_SIZE = 700000;
+
+const categories = [
+    ["nikah-frame","Nikah Frame"],
+    ["luxury-nikah-frame","Luxury Nikah Frame"],
+    ["nikah-box","Nikah Box"],
+    ["luxury-nikah-box","Luxury Nikah Box"],
+    ["nikah-accessories","Nikah Accessories"],
+    ["abstract-art","Abstract Art"],
+    ["islamic-calligraphy","Islamic Calligraphy Frames"],
+    ["birthday-anniversary","Birthday / Anniversary Frames"],
+    ["nikah-file","Nikah File"]
+];
+
+const $ = id => document.getElementById(id);
+
+function showMessage(message) {
+    $("message").textContent = message;
+    $("message").style.display = "block";
+}
+
+function escapeHTML(value = "") {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
+}
+
+// CATEGORY DROPDOWNS
+
+categories.forEach(([id,name]) => {
+    $("coverCategory").add(new Option(name,id));
+    $("productCategory").add(new Option(name,id));
+});
+
+// IMAGE COMPRESSION
+
+async function compressImage(file) {
+
+    if (!file || !file.type.startsWith("image/")) {
+        throw new Error("Please select a valid image.");
+    }
+
+    const objectURL = URL.createObjectURL(file);
+
+    try {
+
+        const img = new Image();
+
+        await new Promise((resolve,reject) => {
+            img.onload = resolve;
+            img.onerror = () => reject(new Error("Image could not be opened."));
+            img.src = objectURL;
+        });
+
+        let width = img.width;
+        let height = img.height;
+
+        const maxDimension = 1000;
+
+        if (width > maxDimension || height > maxDimension) {
+            const scale = Math.min(
+                maxDimension / width,
+                maxDimension / height
+            );
+
+            width = Math.round(width * scale);
+            height = Math.round(height * scale);
+        }
+
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+
+        for (let attempt = 0; attempt < 8; attempt++) {
+
+            canvas.width = width;
+            canvas.height = height;
+
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0,0,width,height);
+
+            ctx.drawImage(img,0,0,width,height);
+
+            const quality = Math.max(0.35, 0.78 - attempt * 0.07);
+
+            const result = canvas.toDataURL("image/jpeg",quality);
+
+            if (result.length <= MAX_IMAGE_SIZE) {
+                return result;
+            }
+
+            width = Math.round(width * 0.8);
+            height = Math.round(height * 0.8);
+        }
+
+        throw new Error("Image is too large. Please choose a smaller picture.");
+
+    } finally {
+        URL.revokeObjectURL(objectURL);
+    }
+}
+
+// SAVE VARIATION IMAGES IN PRODUCT SUBCOLLECTION
+
+async function saveVariationImages(productId, images, startingNumber) {
+
+    for (let i = 0; i < images.length; i++) {
+
+        await addDoc(
+            collection(db,"products",productId,"variations"),
+            {
+                imageUrl: images[i],
+                variationNumber: startingNumber + i,
+                createdAt: serverTimestamp()
+            }
+        );
+
+    }
+}
+
+// LOGIN
+
+$("loginForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    try {
+        await signInWithEmailAndPassword(
+            auth,
+            $("email").value.trim(),
+            $("password").value
+        );
+    } catch(error) {
+        showMessage("Login failed: " + error.message);
+    }
+});
+
+// AUTH CHECK
+
+onAuthStateChanged(auth, async user => {
+
+    $("loginPanel").style.display = "none";
+    $("dashboard").style.display = "none";
+    $("logoutBtn").style.display = "none";
+
+    if (!user) {
+        $("loginPanel").style.display = "block";
+        return;
+    }
+
+    if (user.uid !== ADMIN_UID) {
+        await signOut(auth);
+        showMessage("This account is not authorised as an administrator.");
+        return;
+    }
+
+    $("dashboard").style.display = "block";
+    $("logoutBtn").style.display = "block";
+
+    await loadProducts();
+});
+
+// LOGOUT
+
+$("logoutBtn").addEventListener("click", async () => {
+    try {
+        await signOut(auth);
+    } catch(error) {
+        showMessage("Logout failed: " + error.message);
+    }
+});
+
+// CATEGORY IMAGE UPLOAD
+
+$("coverForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const button = $("saveCoverBtn");
+    const file = $("coverImage").files[0];
+
+    if (!file) {
+        showMessage("Please select a category picture.");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "UPLOADING...";
+
+    try {
+
+        const imageData = await compressImage(file);
+
+        const categoryId = $("coverCategory").value;
+        const categoryName = categories.find(item => item[0] === categoryId)[1];
+
+        await setDoc(
+            doc(db,"categoryCovers",categoryId),
+            {
+                category: categoryName,
+                imageUrl: imageData,
+                updatedAt: serverTimestamp()
+            }
+        );
+
+        showMessage("Category picture saved successfully!");
+        $("coverForm").reset();
+
+    } catch(error) {
+
+        showMessage("Could not save picture: " + error.message);
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "SAVE CATEGORY PICTURE";
+
+    }
+
+});
+
+// ADD / UPDATE PRODUCT WITH MULTIPLE PICTURES
+
+$("productForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const button = $("saveProductBtn");
+    const id = $("productId").value;
+    const files = Array.from($("productImage").files || []);
+
+    button.disabled = true;
+    button.textContent = "SAVING...";
+
+    try {
+
+        const categoryId = $("productCategory").value;
+        const categoryName = categories.find(item => item[0] === categoryId)[1];
+
+        let existingProduct = null;
+
+        if (id) {
+            const existingSnapshot = await getDoc(doc(db,"products",id));
+
+            if (!existingSnapshot.exists()) {
+                throw new Error("Product could not be found.");
+            }
+
+            existingProduct = existingSnapshot.data();
+        }
+
+        if (!id && files.length === 0) {
+            throw new Error("Please select at least one product picture.");
+        }
+
+        // Compress all selected pictures
+
+        const compressedImages = [];
+
+        for (const file of files) {
+            compressedImages.push(await compressImage(file));
+        }
+
+        // First picture becomes the main picture for a new product
+
+        let imageUrl = existingProduct?.imageUrl || "";
+
+        if (!id && compressedImages.length > 0) {
+            imageUrl = compressedImages[0];
+        }
+
+        const oldCount = existingProduct
+            ? Number(existingProduct.variationCount || (existingProduct.imageUrl ? 1 : 0))
+            : 0;
+
+        const newVariationImages = id
+            ? compressedImages
+            : compressedImages.slice(1);
+
+        const newCount = oldCount + newVariationImages.length;
+
+        const product = {
+            name: $("productName").value.trim(),
+            category: categoryName,
+            categoryId: categoryId,
+            price: Number($("productPrice").value),
+            imageUrl: imageUrl,
+            description: $("productDescription").value.trim(),
+            variationCount: id
+                ? oldCount + compressedImages.length
+                : Math.max(1, compressedImages.length),
+            updatedAt: serverTimestamp()
+        };
+
+        let productId = id;
+
+        if (id) {
+
+            await updateDoc(doc(db,"products",id),product);
+
+        } else {
+
+            product.createdAt = serverTimestamp();
+
+            const newProduct = await addDoc(collection(db,"products"),product);
+            productId = newProduct.id;
+
+        }
+
+        // Save additional images separately
+
+        if (newVariationImages.length > 0) {
+
+            await saveVariationImages(
+                productId,
+                newVariationImages,
+                id ? oldCount + 1 : 2
+            );
+
+        }
+
+        showMessage(
+            id
+            ? "Product updated successfully! New pictures added."
+            : "Product added successfully with its pictures!"
+        );
+
+        resetForm();
+        await loadProducts();
+
+    } catch(error) {
+
+        showMessage("Could not save product: " + error.message);
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = $("productId").value
+            ? "UPDATE PRODUCT"
+            : "ADD PRODUCT";
+
+    }
+
+});
+
+// LOAD PRODUCTS
+
+async function loadProducts() {
+
+    $("productList").textContent = "Loading products...";
+
+    try {
+
+        const snapshot = await getDocs(collection(db,"products"));
+
+        if (snapshot.empty) {
+            $("productList").textContent = "No products added yet.";
+            return;
+        }
+
+        $("productList").innerHTML = "";
+
+        snapshot.forEach(item => {
+
+            const p = item.data();
+            const div = document.createElement("div");
+
+            div.className = "product";
+
+            const totalPictures = Number(
+                p.variationCount || (p.imageUrl ? 1 : 0)
+            );
+
+            div.innerHTML = `
+
+                ${
+                    p.imageUrl
+                    ? `<img src="${escapeHTML(p.imageUrl)}" alt="">`
+                    : ""
+                }
+
+                <div class="product-info">
+
+                    <strong>${escapeHTML(p.name)}</strong>
+
+                    <p>
+                        ${escapeHTML(p.category)}
+                        <br>
+                        Rs. ${Number(p.price || 0).toLocaleString("en-PK")}
+                        <br>
+                        Pictures: ${totalPictures}
+                    </p>
+
+                    <button class="btn editBtn">EDIT</button>
+                    <button class="btn danger deleteBtn">DELETE</button>
+
+                </div>
+            `;
+
+            // EDIT
+
+            div.querySelector(".editBtn").addEventListener("click", () => {
+
+                $("productId").value = item.id;
+                $("productName").value = p.name || "";
+                $("productCategory").value = p.categoryId || "";
+                $("productPrice").value = p.price || "";
+                $("productImage").value = "";
+                $("productDescription").value = p.description || "";
+
+                $("saveProductBtn").textContent = "UPDATE PRODUCT";
+                $("cancelEditBtn").style.display = "inline-block";
+
+                window.scrollTo({top:0,behavior:"smooth"});
+
+            });
+
+            // DELETE PRODUCT AND ITS VARIATIONS
+
+            div.querySelector(".deleteBtn").addEventListener("click", async () => {
+
+                if (!confirm("Delete this product and all its pictures?")) return;
+
+                try {
+
+                    const variationsSnapshot = await getDocs(
+                        collection(db,"products",item.id,"variations")
+                    );
+
+                    for (const variation of variationsSnapshot.docs) {
+                        await deleteDoc(
+                            doc(db,"products",item.id,"variations",variation.id)
+                        );
+                    }
+
+                    await deleteDoc(doc(db,"products",item.id));
+
+                    showMessage("Product and its pictures deleted successfully!");
+                    await loadProducts();
+
+                } catch(error) {
+
+                    showMessage("Could not delete product: " + error.message);
+
+                }
+
+            });
+
+            $("productList").appendChild(div);
+
+        });
+
+    } catch(error) {
+
+        $("productList").textContent =
+            "Products could not load: " + error.message;
+
+    }
+
+}
+
+// RESET FORM
+
+function resetForm() {
+
+    $("productForm").reset();
+    $("productId").value = "";
+    $("saveProductBtn").textContent = "ADD PRODUCT";
+    $("cancelEditBtn").style.display = "none";
+
+}
+
+// CANCEL EDIT
+
+$("cancelEditBtn").addEventListener("click", resetForm);
+
+</script>
+
+</body>
+</html>

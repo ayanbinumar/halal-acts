@@ -75,9 +75,7 @@ header {
     min-height:260px;
     display:flex;
     align-items:center;
-    background:
-        linear-gradient(90deg,rgba(250,244,231,.98),rgba(250,244,231,.75),rgba(250,244,231,.12)),
-        url('./images/nikkah-product-1.jpg.jpg') center 45%/cover;
+    background:linear-gradient(90deg,#faf4e7,#eee1c9);
     border-bottom:1px solid var(--light-gold);
     padding:40px 7%;
 }
@@ -125,11 +123,96 @@ header {
     margin-bottom:25px;
 }
 
+.section-heading {
+    font-family:'Cormorant Garamond',serif;
+    font-size:38px;
+    font-weight:500;
+    margin:0 0 8px;
+}
+
+.section-intro {
+    font-size:12px;
+    color:#806b48;
+    line-height:1.8;
+    margin:0 0 25px;
+}
+
+.product-selection {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:20px;
+    margin-bottom:45px;
+}
+
+.product-card {
+    border:1px solid var(--light-gold);
+    background:#fffdf8;
+    padding:10px;
+    cursor:pointer;
+    text-align:left;
+    color:var(--green);
+    transition:.25s;
+    font-family:'Montserrat',sans-serif;
+}
+
+.product-card:hover,
+.product-card.selected {
+    border:2px solid var(--gold);
+    transform:translateY(-3px);
+}
+
+.product-card img {
+    width:100%;
+    height:210px;
+    object-fit:cover;
+    background:#eee5d5;
+    display:block;
+}
+
+.card-placeholder {
+    width:100%;
+    height:210px;
+    background:#eee5d5;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#96723c;
+    font-family:'Cormorant Garamond',serif;
+    font-size:20px;
+    text-align:center;
+    padding:15px;
+}
+
+.card-name {
+    display:block;
+    font-family:'Cormorant Garamond',serif;
+    font-size:23px;
+    margin:13px 3px 5px;
+}
+
+.card-price {
+    display:block;
+    color:#987746;
+    font-size:14px;
+    font-weight:600;
+    margin:0 3px 8px;
+}
+
+.card-select {
+    display:block;
+    font-size:9px;
+    letter-spacing:1.5px;
+    color:#806b48;
+    margin:10px 3px 3px;
+}
+
 .product-layout {
     display:grid;
     grid-template-columns:1.05fr .95fr;
     gap:45px;
     align-items:start;
+    border-top:1px solid var(--light-gold);
+    padding-top:35px;
 }
 
 .gallery-main {
@@ -138,45 +221,24 @@ header {
     background:#eee5d5;
     border:1px solid var(--light-gold);
     padding:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 }
 
 .gallery-main img {
     width:100%;
     height:100%;
     object-fit:contain;
-    display:block;
+    display:none;
 }
 
-.thumbnail-list {
-    display:flex;
-    gap:12px;
-    margin-top:14px;
-    flex-wrap:wrap;
-}
-
-.thumbnail {
-    width:85px;
-    height:95px;
-    padding:4px;
-    border:1px solid var(--light-gold);
-    background:#fffdf8;
-    cursor:pointer;
-}
-
-.thumbnail img {
-    width:100%;
-    height:100%;
-    object-fit:cover;
-}
-
-.thumbnail.active {
-    border:2px solid var(--gold);
-}
-
-.gallery-note {
-    font-size:10px;
-    color:#806b48;
-    margin-top:12px;
+.image-placeholder {
+    color:#96723c;
+    font-family:'Cormorant Garamond',serif;
+    font-size:25px;
+    text-align:center;
+    padding:20px;
 }
 
 .product-info { padding:8px 0; }
@@ -289,9 +351,7 @@ header {
 }
 
 .field input:focus,
-.field textarea:focus {
-    border-color:var(--gold);
-}
+.field textarea:focus { border-color:var(--gold); }
 
 .field textarea {
     min-height:85px;
@@ -466,20 +526,26 @@ footer h2 {
 
 footer p { color:#e4d5b8; }
 
+.loading-message,
+.empty-message {
+    background:#fffdf8;
+    border:1px solid var(--light-gold);
+    padding:25px;
+    text-align:center;
+    color:#806b48;
+    font-size:13px;
+    line-height:1.8;
+    grid-column:1/-1;
+}
+
 @media(max-width:750px) {
     .product-layout,
-    .personal-grid {
-        grid-template-columns:1fr;
-    }
+    .personal-grid { grid-template-columns:1fr; }
 
+    .product-selection { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .gallery-main { height:430px; }
     .product-info h2 { font-size:37px; }
-
-    .luxury-banner {
-        min-height:230px;
-        padding:30px 6%;
-    }
-
+    .luxury-banner { min-height:230px; padding:30px 6%; }
     .personalization { padding:22px 15px; }
     .preview-frame { min-height:370px; }
     .logo { font-size:25px; }
@@ -491,8 +557,12 @@ footer p { color:#e4d5b8; }
     .header-links a { font-size:10px; }
     .bag-button { padding:9px; font-size:10px; }
     .gallery-main { height:360px; }
-    .thumbnail { width:72px; height:82px; }
     .luxury-banner { min-height:210px; }
+    .product-selection { gap:10px; }
+    .product-card { padding:7px; }
+    .product-card img,
+    .card-placeholder { height:150px; }
+    .card-name { font-size:19px; }
 }
 </style>
 </head>
@@ -524,52 +594,36 @@ footer p { color:#e4d5b8; }
 
     <div class="breadcrumb">HOME / COLLECTIONS / NIKAH FRAME</div>
 
-    <section class="product-layout">
+    <h2 class="section-heading">Choose Your Nikah Frame</h2>
+    <p class="section-intro">
+        Explore our available designs. Select your favourite frame to see
+        its picture and price, then personalize it with your details.
+    </p>
+
+    <div class="product-selection" id="product-selection">
+        <div class="loading-message">Loading Nikah Frames...</div>
+    </div>
+
+    <section class="product-layout" id="selected-product-section">
 
         <div class="product-gallery">
-
             <div class="gallery-main">
-                <img id="main-product-image"
-                     src="./images/nikkah-product-1.jpg.jpg"
-                     alt="Personalized Nikah Frame">
+                <img id="main-product-image" alt="Selected Nikah Frame">
+                <div class="image-placeholder" id="image-placeholder">
+                    Select a Nikah Frame to view its picture
+                </div>
             </div>
-
-            <div class="thumbnail-list">
-
-                <button class="thumbnail active" type="button"
-                    onclick="changeImage(0)" aria-label="View picture 1">
-                    <img src="./images/nikkah-product-1.jpg.jpg" alt="Nikah Frame picture 1">
-                </button>
-
-                <button class="thumbnail" type="button"
-                    onclick="changeImage(1)" aria-label="View picture 2">
-                    <img src="./images/nikkah-product-2.jpg.jpg" alt="Nikah Frame picture 2">
-                </button>
-
-                <button class="thumbnail" type="button"
-                    onclick="changeImage(2)" aria-label="View picture 3">
-                    <img src="./images/nikkah-product-3.jpg.jpg" alt="Nikah Frame picture 3">
-                </button>
-
-            </div>
-
-            <p class="gallery-note">
-                Click on pictures to view the different designs.
-            </p>
-
         </div>
 
         <div class="product-info">
-
             <div class="product-label">HALAL ACTS · NIKAH COLLECTION</div>
 
-            <h2>Personalized Nikah Frame</h2>
+            <h2 id="selected-product-name">Select Your Favourite Frame</h2>
 
-            <div class="product-price">Rs. 3,500</div>
+            <div class="product-price" id="selected-product-price"></div>
 
-            <p class="product-description">
-                A beautiful personalized keepsake to preserve the
-                memories of your special Nikah day.
+            <p class="product-description" id="selected-product-description">
+                Your selected Nikah Frame details will appear here.
             </p>
 
             <button class="gold-button" onclick="addPersonalizedProduct()">
@@ -577,10 +631,9 @@ footer p { color:#e4d5b8; }
             </button>
 
             <p class="product-note">
-                One product, one fixed price. Choose any picture above
-                to view its design.
+                Select a product above before adding it to your bag.
+                Each product has its own fixed price.
             </p>
-
         </div>
 
     </section>
@@ -673,19 +726,7 @@ footer p { color:#e4d5b8; }
 <script src="./script.js"></script>
 
 <script>
-const nikahImages = [
-    "./images/nikkah-product-1.jpg.jpg",
-    "./images/nikkah-product-2.jpg.jpg",
-    "./images/nikkah-product-3.jpg.jpg"
-];
-
-function changeImage(index) {
-    document.getElementById("main-product-image").src = nikahImages[index];
-
-    document.querySelectorAll(".thumbnail").forEach((button, i) => {
-        button.classList.toggle("active", i === index);
-    });
-}
+let selectedProduct = null;
 
 function getPersonalization() {
     return {
@@ -697,7 +738,122 @@ function getPersonalization() {
     };
 }
 
+function formatPrice(price) {
+    const amount = Number(price);
+    if (!Number.isFinite(amount)) return "Price unavailable";
+    return "Rs. " + amount.toLocaleString("en-PK");
+}
+
+function selectProduct(product) {
+    selectedProduct = product;
+
+    document.getElementById("selected-product-name").textContent =
+        product.name || "Nikah Frame";
+
+    document.getElementById("selected-product-price").textContent =
+        formatPrice(product.price);
+
+    document.getElementById("selected-product-description").textContent =
+        product.description || "A beautiful personalized keepsake to preserve the memories of your special Nikah day.";
+
+    const image = document.getElementById("main-product-image");
+    const placeholder = document.getElementById("image-placeholder");
+
+    if (product.imageUrl) {
+        image.src = product.imageUrl;
+        image.style.display = "block";
+        placeholder.style.display = "none";
+
+        image.onerror = function() {
+            image.style.display = "none";
+            placeholder.textContent = "Product picture is unavailable";
+            placeholder.style.display = "flex";
+        };
+    } else {
+        image.removeAttribute("src");
+        image.style.display = "none";
+        placeholder.textContent = "Product picture will be available soon";
+        placeholder.style.display = "flex";
+    }
+
+    document.querySelectorAll(".product-card").forEach(card => {
+        card.classList.toggle("selected", card.dataset.productId === product.id);
+    });
+
+    document.getElementById("selected-product-section").scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+    });
+}
+
+function renderProducts(products) {
+    const container = document.getElementById("product-selection");
+    container.replaceChildren();
+
+    if (!products.length) {
+        const message = document.createElement("div");
+        message.className = "empty-message";
+        message.textContent =
+            "No Nikah Frame products have been added yet. Please check back soon.";
+        container.appendChild(message);
+        return;
+    }
+
+    products.forEach(product => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "product-card";
+        card.dataset.productId = product.id;
+
+        if (product.imageUrl) {
+            const img = document.createElement("img");
+            img.src = product.imageUrl;
+            img.alt = product.name || "Nikah Frame";
+            img.onerror = function() {
+                const placeholder = document.createElement("div");
+                placeholder.className = "card-placeholder";
+                placeholder.textContent = "Picture unavailable";
+                img.replaceWith(placeholder);
+            };
+            card.appendChild(img);
+        } else {
+            const placeholder = document.createElement("div");
+            placeholder.className = "card-placeholder";
+            placeholder.textContent = "HALAL ACTS";
+            card.appendChild(placeholder);
+        }
+
+        const name = document.createElement("span");
+        name.className = "card-name";
+        name.textContent = product.name || "Nikah Frame";
+        card.appendChild(name);
+
+        const price = document.createElement("span");
+        price.className = "card-price";
+        price.textContent = formatPrice(product.price);
+        card.appendChild(price);
+
+        const selectText = document.createElement("span");
+        selectText.className = "card-select";
+        selectText.textContent = "SELECT THIS DESIGN";
+        card.appendChild(selectText);
+
+        card.addEventListener("click", () => selectProduct(product));
+        container.appendChild(card);
+    });
+
+    selectProduct(products[0]);
+}
+
 function addPersonalizedProduct() {
+    if (!selectedProduct) {
+        alert("Please select a Nikah Frame first.");
+        document.getElementById("product-selection").scrollIntoView({
+            behavior:"smooth"
+        });
+        return;
+    }
+
     const details = getPersonalization();
 
     if (!details.brideName || !details.groomName || !details.nikkahDate) {
@@ -713,12 +869,13 @@ function addPersonalizedProduct() {
         return;
     }
 
-    const selectedImage = document.getElementById("main-product-image").src;
+    details.productId = selectedProduct.id;
+    details.productName = selectedProduct.name;
 
     window.addToBag(
-        "Personalized Nikah Frame",
-        3500,
-        selectedImage,
+        selectedProduct.name,
+        Number(selectedProduct.price),
+        selectedProduct.imageUrl || "",
         details
     );
 }
@@ -762,6 +919,59 @@ function updatePreview() {
 });
 
 updatePreview();
+</script>
+
+<script type="module">
+import { db } from "./firebase-config.js";
+import {
+    collection,
+    getDocs
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+async function loadNikahFrameProducts() {
+    const container = document.getElementById("product-selection");
+
+    try {
+        const snapshot = await getDocs(collection(db, "products"));
+
+        const products = snapshot.docs
+            .map(document => ({
+                id:document.id,
+                ...document.data()
+            }))
+            .filter(product => {
+                const categoryId = String(product.categoryId || "")
+                    .trim().toLowerCase();
+
+                const category = String(product.category || "")
+                    .trim().toLowerCase();
+
+                return categoryId === "nikah-frame" ||
+                       category === "nikah frame";
+            })
+            .filter(product => product.status !== "unavailable");
+
+        products.sort((a,b) =>
+            String(a.name || "").localeCompare(String(b.name || ""))
+        );
+
+        renderProducts(products);
+
+    } catch (error) {
+        console.error("Nikah Frame loading error:", error);
+
+        container.innerHTML = "";
+
+        const message = document.createElement("div");
+        message.className = "empty-message";
+        message.textContent =
+            "Products could not be loaded. Please refresh the page and try again.";
+
+        container.appendChild(message);
+    }
+}
+
+loadNikahFrameProducts();
 </script>
 
 </body>
