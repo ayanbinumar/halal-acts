@@ -13,66 +13,346 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#faf4e7;color:#102c1d;font-family:'Montserrat',sans-serif}
-header{background:#071b11;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{color:white;text-decoration:none;font-family:'Cormorant Garamond',serif;font-size:29px;letter-spacing:2px}
+
+body{
+margin:0;
+background:#faf4e7;
+color:#102c1d;
+font-family:'Montserrat',sans-serif;
+}
+
+header{
+background:#071b11;
+padding:18px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:15px;
+}
+
+.logo{
+color:white;
+text-decoration:none;
+font-family:'Cormorant Garamond',serif;
+font-size:29px;
+letter-spacing:2px;
+}
+
 nav{display:flex;gap:20px}
-nav a{color:white;text-decoration:none;font-size:11px;letter-spacing:1px}
+nav a{
+color:white;
+text-decoration:none;
+font-size:11px;
+letter-spacing:1px;
+}
 
-.luxury-banner{margin:28px 5%;min-height:390px;padding:55px 7%;border:1px solid #c5a05e;background:radial-gradient(circle at 78% 45%,#825564 0%,transparent 35%),linear-gradient(120deg,#102c1d,#294638 60%,#5c3d49);display:flex;align-items:center;justify-content:space-between;gap:30px;overflow:hidden}
+.luxury-banner{
+margin:28px 5%;
+min-height:390px;
+padding:55px 7%;
+border:1px solid #c5a05e;
+background:radial-gradient(circle at 78% 45%,#825564 0%,transparent 35%),linear-gradient(120deg,#102c1d,#294638 60%,#5c3d49);
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:30px;
+overflow:hidden;
+}
+
 .banner-content{max-width:550px}
-.banner-small{color:#e5c99b;font-size:11px;letter-spacing:4px;margin-bottom:18px}
-.banner-content h1{font-family:'Cormorant Garamond',serif;color:#fff4e4;font-size:clamp(40px,6vw,65px);line-height:1.05;font-weight:500;margin:0 0 18px}
-.banner-content p{color:#ead9c6;font-size:11px;letter-spacing:2px;line-height:2}
-.banner-frame{width:245px;height:270px;flex-shrink:0;border:9px solid #c5a05e;outline:1px solid #f1dfb8;outline-offset:-5px;background:linear-gradient(145deg,#f0d9cb,#a96e7c,#6b3c50);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 20px 35px #0006;transform:rotate(2deg)}
-.banner-frame:before{content:"";position:absolute;inset:13px;border:1px solid #fff0d0}
-.banner-frame span{position:relative;z-index:1;color:#fff8e9;font-family:'Cormorant Garamond',serif;font-size:32px;text-align:center;line-height:1.3}
+.banner-small{
+color:#e5c99b;
+font-size:11px;
+letter-spacing:4px;
+margin-bottom:18px;
+}
 
-.hero{text-align:center;padding:45px 20px 35px}
-.hero h1{font-family:'Cormorant Garamond',serif;font-size:52px;margin:0 0 10px}
-.hero p{color:#806b48;font-size:11px;letter-spacing:2px;line-height:1.8}
-.intro{max-width:720px;margin:0 auto 40px;padding:0 20px;text-align:center;color:#716c60;font-size:13px;line-height:1.9}
+.banner-content h1{
+font-family:'Cormorant Garamond',serif;
+color:#fff4e4;
+font-size:clamp(40px,6vw,65px);
+line-height:1.05;
+font-weight:500;
+margin:0 0 18px;
+}
 
-.products{max-width:1100px;margin:0 auto 75px;padding:0 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
-.product{background:#fffdf8;border:1px solid #e4d5b8;padding:15px;text-align:center;transition:.3s}
-.product:hover{transform:translateY(-5px);box-shadow:0 10px 25px #00000012}
+.banner-content p{
+color:#ead9c6;
+font-size:11px;
+letter-spacing:2px;
+line-height:2;
+}
 
-.art-image{height:250px;display:flex;align-items:center;justify-content:center;padding:20px;border:9px solid #c5a05e;outline:1px solid #9d7c46;outline-offset:-5px;text-align:center;font-family:'Cormorant Garamond',serif;font-size:29px;color:#f8e9c9;transition:.3s}
-.birthday{background:linear-gradient(145deg,#9d6571,#e2b6a8,#6e4554)}
-.anniversary{background:linear-gradient(145deg,#6b263d,#bd8c70,#e8d5b5)}
-.love{background:linear-gradient(145deg,#183c32,#a47b54,#e4d5b8)}
+.banner-frame{
+width:245px;
+height:270px;
+flex-shrink:0;
+border:9px solid #c5a05e;
+outline:1px solid #f1dfb8;
+outline-offset:-5px;
+background:linear-gradient(145deg,#f0d9cb,#a96e7c,#6b3c50);
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+box-shadow:0 20px 35px #0006;
+transform:rotate(2deg);
+}
 
-.gallery{display:flex;justify-content:center;gap:8px;margin:13px 0;flex-wrap:wrap}
-.gallery button{width:42px;height:42px;padding:0;margin:0;border:2px solid #d7c49f;background:#eee2d1;color:#102c1d;font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:0}
-.gallery button.active{border:2px solid #102c1d;background:#c5a05e;color:#071b11}
+.banner-frame:before{
+content:"";
+position:absolute;
+inset:13px;
+border:1px solid #fff0d0;
+}
 
-.product h2{font-family:'Cormorant Garamond',serif;font-size:25px;margin:18px 0 8px}
-.price{color:#987746;font-weight:600;margin:10px 0}
-.product p{color:#716c60;font-size:12px;line-height:1.8;min-height:42px}
-.product .add-button{width:100%;padding:14px;margin-top:12px;background:#102c1d;color:white;border:1px solid #c5a05e;font-size:10px;letter-spacing:1.5px;cursor:pointer;transition:.3s}
-.product .add-button:hover{background:#c5a05e;color:#071b11}
+.banner-frame span{
+position:relative;
+z-index:1;
+color:#fff8e9;
+font-family:'Cormorant Garamond',serif;
+font-size:32px;
+text-align:center;
+line-height:1.3;
+}
 
-.bag-panel{display:none;position:fixed;top:0;right:0;width:380px;max-width:100%;height:100vh;background:#fffdf8;z-index:9999;padding:25px;overflow-y:auto;box-shadow:-5px 0 25px #0003}
+.hero{
+text-align:center;
+padding:45px 20px 35px;
+}
+
+.hero h1{
+font-family:'Cormorant Garamond',serif;
+font-size:52px;
+margin:0 0 10px;
+}
+
+.hero p{
+color:#806b48;
+font-size:11px;
+letter-spacing:2px;
+line-height:1.8;
+}
+
+.intro{
+max-width:720px;
+margin:0 auto 40px;
+padding:0 20px;
+text-align:center;
+color:#716c60;
+font-size:13px;
+line-height:1.9;
+}
+
+.products{
+max-width:1100px;
+margin:0 auto 75px;
+padding:0 20px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.product{
+background:#fffdf8;
+border:1px solid #e4d5b8;
+padding:15px;
+text-align:center;
+transition:.3s;
+}
+
+.product:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 25px #00000012;
+}
+
+.product-main-image{
+width:100%;
+height:250px;
+object-fit:contain;
+background:#f4eadb;
+border:8px solid #c5a05e;
+outline:1px solid #9d7c46;
+outline-offset:-5px;
+padding:5px;
+}
+
+.image-placeholder{
+height:250px;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+border:9px solid #c5a05e;
+background:linear-gradient(145deg,#9d6571,#e2b6a8,#6e4554);
+color:#fff8e9;
+font-family:'Cormorant Garamond',serif;
+font-size:29px;
+}
+
+.gallery{
+display:flex;
+justify-content:center;
+gap:8px;
+margin:13px 0;
+flex-wrap:wrap;
+}
+
+.gallery button{
+width:52px;
+height:52px;
+padding:3px;
+border:2px solid #d7c49f;
+background:#eee2d1;
+cursor:pointer;
+}
+
+.gallery button.active{
+border:2px solid #102c1d;
+}
+
+.gallery img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.product h2{
+font-family:'Cormorant Garamond',serif;
+font-size:25px;
+margin:18px 0 8px;
+}
+
+.price{
+color:#987746;
+font-weight:600;
+margin:10px 0;
+}
+
+.product p{
+color:#716c60;
+font-size:12px;
+line-height:1.8;
+min-height:42px;
+}
+
+.product .add-button{
+width:100%;
+padding:14px;
+margin-top:12px;
+background:#102c1d;
+color:white;
+border:1px solid #c5a05e;
+font-size:10px;
+letter-spacing:1.5px;
+cursor:pointer;
+transition:.3s;
+}
+
+.product .add-button:hover{
+background:#c5a05e;
+color:#071b11;
+}
+
+.loading-message,
+.empty-message,
+.error-message{
+grid-column:1/-1;
+text-align:center;
+padding:45px 15px;
+color:#806b48;
+font-size:13px;
+line-height:1.8;
+}
+
+.bag-panel{
+display:none;
+position:fixed;
+top:0;
+right:0;
+width:380px;
+max-width:100%;
+height:100vh;
+background:#fffdf8;
+z-index:9999;
+padding:25px;
+overflow-y:auto;
+box-shadow:-5px 0 25px #0003;
+}
+
 .bag-panel.open{display:block}
-.bag-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d5bd91;padding-bottom:15px;margin-bottom:20px}
-.bag-header h2{font-family:'Cormorant Garamond',serif;font-size:27px;margin:0}
-.bag-header button{background:#102c1d;color:white;border:0;padding:9px 13px;cursor:pointer}
 
-footer{background:#071b11;color:white;text-align:center;padding:28px 15px;font-size:12px}
-footer h2{font-family:'Cormorant Garamond',serif;font-size:28px}
+.bag-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #d5bd91;
+padding-bottom:15px;
+margin-bottom:20px;
+}
+
+.bag-header h2{
+font-family:'Cormorant Garamond',serif;
+font-size:27px;
+margin:0;
+}
+
+.bag-header button{
+background:#102c1d;
+color:white;
+border:0;
+padding:9px 13px;
+cursor:pointer;
+}
+
+footer{
+background:#071b11;
+color:white;
+text-align:center;
+padding:28px 15px;
+font-size:12px;
+}
+
+footer h2{
+font-family:'Cormorant Garamond',serif;
+font-size:28px;
+}
 
 @media(max-width:750px){
-.luxury-banner{min-height:auto;padding:40px 25px;flex-direction:column;align-items:flex-start}
-.banner-frame{width:200px;height:225px;align-self:center}
-.products{grid-template-columns:repeat(2,1fr);gap:13px}
+.luxury-banner{
+min-height:auto;
+padding:40px 25px;
+flex-direction:column;
+align-items:flex-start;
+}
+.banner-frame{
+width:200px;
+height:225px;
+align-self:center;
+}
+.products{
+grid-template-columns:repeat(2,1fr);
+gap:13px;
+}
 .product{padding:9px}
-.art-image{height:180px;font-size:23px}
+.product-main-image,
+.image-placeholder{
+height:180px;
+}
 .product h2{font-size:21px}
 .hero h1{font-size:40px}
 }
+
 @media(max-width:430px){
-.products{grid-template-columns:1fr;max-width:380px}
-.art-image{height:230px}
+.products{
+grid-template-columns:1fr;
+max-width:380px;
+}
+.product-main-image,
+.image-placeholder{
+height:230px;
+}
 }
 </style>
 </head>
@@ -81,6 +361,7 @@ footer h2{font-family:'Cormorant Garamond',serif;font-size:28px}
 
 <header>
 <a href="index.html" class="logo">HALAL ACTS</a>
+
 <nav>
 <a href="index.html">HOME</a>
 <a href="collections.html">COLLECTIONS</a>
@@ -94,7 +375,10 @@ footer h2{font-family:'Cormorant Garamond',serif;font-size:28px}
 <h1>Every Moment Deserves To Be Remembered</h1>
 <p>PERSONALIZED KEEPSAKES · TIMELESS MEMORIES · ENDLESS LOVE</p>
 </div>
-<div class="banner-frame"><span>Forever<br>& Always</span></div>
+
+<div class="banner-frame">
+<span>Forever<br>& Always</span>
+</div>
 </section>
 
 <section class="hero">
@@ -108,47 +392,8 @@ Discover personalized frames for birthdays, anniversaries
 and the people who make life beautiful.
 </p>
 
-<main class="products">
-
-<article class="product">
-<div class="art-image birthday" id="birthday-image">Happy Birthday</div>
-<div class="gallery">
-<button class="active" onclick="changeCelebrationView('birthday-image','Happy Birthday',this)">01</button>
-<button onclick="changeCelebrationView('birthday-image','Birthday Memories',this)">02</button>
-<button onclick="changeCelebrationView('birthday-image','A Special Day',this)">03</button>
-</div>
-<h2>Birthday Memories Frame</h2>
-<div class="price">Rs. 3,000</div>
-<p>A personalized frame to celebrate a special birthday.</p>
-<button class="add-button" onclick="addCelebrationFrame('Birthday Memories Frame',3000,'Happy Birthday')">ADD TO BAG</button>
-</article>
-
-<article class="product">
-<div class="art-image anniversary" id="anniversary-image">Forever Together</div>
-<div class="gallery">
-<button class="active" onclick="changeCelebrationView('anniversary-image','Forever Together',this)">01</button>
-<button onclick="changeCelebrationView('anniversary-image','Our Anniversary',this)">02</button>
-<button onclick="changeCelebrationView('anniversary-image','Together Always',this)">03</button>
-</div>
-<h2>Anniversary Memories Frame</h2>
-<div class="price">Rs. 3,500</div>
-<p>Preserve beautiful memories of your anniversary.</p>
-<button class="add-button" onclick="addCelebrationFrame('Anniversary Memories Frame',3500,'Forever Together')">ADD TO BAG</button>
-</article>
-
-<article class="product">
-<div class="art-image love" id="story-image">Our Beautiful Story</div>
-<div class="gallery">
-<button class="active" onclick="changeCelebrationView('story-image','Our Beautiful Story',this)">01</button>
-<button onclick="changeCelebrationView('story-image','Our Memories',this)">02</button>
-<button onclick="changeCelebrationView('story-image','Always & Forever',this)">03</button>
-</div>
-<h2>Our Story Frame</h2>
-<div class="price">Rs. 4,000</div>
-<p>A thoughtful keepsake for someone special.</p>
-<button class="add-button" onclick="addCelebrationFrame('Our Story Frame',4000,'Our Beautiful Story')">ADD TO BAG</button>
-</article>
-
+<main class="products" id="products">
+<div class="loading-message">Loading products...</div>
 </main>
 
 <div class="bag-panel" id="bag-panel">
@@ -167,23 +412,169 @@ and the people who make life beautiful.
 
 <script src="./script.js"></script>
 
-<script>
-function changeCelebrationView(imageId,label,button){
-const image=document.getElementById(imageId);
-if(image){image.textContent=label;}
+<script type="module">
+import { db } from "./firebase-config.js";
+import {
+collection,
+getDocs,
+query,
+where
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-const gallery=button.parentElement;
-gallery.querySelectorAll('button').forEach(item=>item.classList.remove('active'));
-button.classList.add('active');
+const productsContainer = document.getElementById("products");
+
+function escapeHTML(value){
+return String(value ?? "").replace(/[&<>"']/g, char => ({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+})[char]);
 }
 
-function addCelebrationFrame(name,price,design){
-if(typeof window.addToBag!=="function"){
+async function loadBirthdayProducts(){
+
+try{
+
+const productsQuery = query(
+collection(db,"products"),
+where("categoryId","==","birthday-anniversary")
+);
+
+const snapshot = await getDocs(productsQuery);
+
+if(snapshot.empty){
+productsContainer.innerHTML = `
+<div class="empty-message">
+No Birthday & Anniversary products added yet.
+</div>`;
+return;
+}
+
+productsContainer.innerHTML = "";
+
+for(const productDoc of snapshot.docs){
+
+const product = productDoc.data();
+
+let images = [];
+
+if(product.imageUrl){
+images.push(product.imageUrl);
+}
+
+try{
+const variationsSnapshot = await getDocs(
+collection(db,"products",productDoc.id,"variations")
+);
+
+const variations = variationsSnapshot.docs
+.map(doc => doc.data())
+.sort((a,b) => (a.variationNumber || 0) - (b.variationNumber || 0));
+
+variations.forEach(variation => {
+if(variation.imageUrl && !images.includes(variation.imageUrl)){
+images.push(variation.imageUrl);
+}
+});
+
+}catch(variationError){
+console.error("Could not load product pictures:",variationError);
+}
+
+const safeName = escapeHTML(product.name || "Birthday & Anniversary Frame");
+const safeDescription = escapeHTML(product.description || "");
+const price = Number(product.price || 0);
+const firstImage = images[0] || "";
+
+const article = document.createElement("article");
+article.className = "product";
+
+article.innerHTML = `
+
+<div class="main-image-area">
+${firstImage
+? `<img class="product-main-image" src="${firstImage}" alt="${safeName}">`
+: `<div class="image-placeholder">${safeName}</div>`
+}
+</div>
+
+<div class="gallery">
+${images.map((image,index) => `
+<button type="button" class="${index===0 ? "active" : ""}" data-image-index="${index}" aria-label="View picture ${index+1}">
+<img src="${image}" alt="Product picture ${index+1}">
+</button>
+`).join("")}
+</div>
+
+<h2>${safeName}</h2>
+
+<div class="price">Rs. ${price.toLocaleString("en-PK")}</div>
+
+<p>${safeDescription}</p>
+
+<button type="button" class="add-button">ADD TO BAG</button>
+`;
+
+const mainImageArea = article.querySelector(".main-image-area");
+const galleryButtons = article.querySelectorAll(".gallery button");
+
+galleryButtons.forEach(button => {
+
+button.addEventListener("click", () => {
+
+const index = Number(button.dataset.imageIndex);
+const selectedImage = images[index];
+
+mainImageArea.innerHTML = `
+<img class="product-main-image" src="${selectedImage}" alt="${safeName}">
+`;
+
+galleryButtons.forEach(item => item.classList.remove("active"));
+button.classList.add("active");
+
+});
+
+});
+
+article.querySelector(".add-button").addEventListener("click", () => {
+
+if(typeof window.addToBag !== "function"){
 alert("Shopping bag is not available. Please check script.js.");
 return;
 }
-window.addToBag(name,price,"",{Design:design});
+
+const selectedImageElement = mainImageArea.querySelector("img");
+const selectedImage = selectedImageElement ? selectedImageElement.src : firstImage;
+
+window.addToBag(
+product.name || "Birthday & Anniversary Frame",
+price,
+selectedImage,
+product.description || ""
+);
+
+});
+
+productsContainer.appendChild(article);
+
 }
+
+}catch(error){
+
+console.error("Error loading Birthday & Anniversary products:",error);
+
+productsContainer.innerHTML = `
+<div class="error-message">
+Products load nahi ho sake. Please check your Firebase connection and try again.
+</div>`;
+
+}
+
+}
+
+loadBirthdayProducts();
 </script>
 
 </body>

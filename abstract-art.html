@@ -8,7 +8,7 @@
 <title>Abstract Art | HALAL ACTS</title>
 <meta name="description" content="Explore elegant Abstract Art Frames by HALAL ACTS.">
 
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="./style.css">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
@@ -194,32 +194,24 @@ nav a {
     box-shadow:0 10px 25px #00000012;
 }
 
-.art-image {
+.product-main-image {
     height:250px;
     display:flex;
     align-items:center;
     justify-content:center;
-    padding:20px;
+    padding:10px;
     border:10px solid #c5a05e;
     outline:1px solid #9d7c46;
     outline-offset:-5px;
-    font-family:'Cormorant Garamond',serif;
-    font-size:27px;
-    text-align:center;
-    color:#fff;
-    transition:.3s;
+    background:#e9dfca;
+    overflow:hidden;
 }
 
-.art-one {
-    background:linear-gradient(135deg,#183b32,#b18d65,#e4d5b8);
-}
-
-.art-two {
-    background:linear-gradient(135deg,#d8c3a0,#8b654a,#233b32);
-}
-
-.art-three {
-    background:linear-gradient(135deg,#1e3430,#6f806e,#d6bd92);
+.product-main-image img {
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    cursor:zoom-in;
 }
 
 .product-thumbnails {
@@ -227,22 +219,26 @@ nav a {
     justify-content:center;
     gap:9px;
     margin-top:12px;
+    flex-wrap:wrap;
 }
 
 .product-thumb {
     width:58px;
     height:58px;
+    padding:2px;
     border:1px solid #d8c7a7;
-    background:linear-gradient(145deg,#e9dfca,#cbb58d);
-    color:#17382e;
-    font-family:'Montserrat',sans-serif;
-    font-size:9px;
+    background:#fffdf8;
     cursor:pointer;
+}
+
+.product-thumb img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
 }
 
 .product-thumb.active {
     border:2px solid #987746;
-    background:#e5d4b2;
 }
 
 .product h2 {
@@ -280,6 +276,16 @@ nav a {
 .product button.add-button:hover {
     background:#c5a05e;
     color:#071b11;
+}
+
+.loading-message,
+.empty-message {
+    grid-column:1/-1;
+    text-align:center;
+    padding:45px 15px;
+    color:#806b48;
+    font-size:14px;
+    line-height:2;
 }
 
 /* SHOPPING BAG */
@@ -359,7 +365,7 @@ footer h2 {
     }
 
     .product { padding:9px; }
-    .art-image { height:180px; font-size:21px; }
+    .product-main-image { height:180px; }
     .product h2 { font-size:21px; }
     .hero h1 { font-size:42px; }
 }
@@ -370,7 +376,7 @@ footer h2 {
         max-width:380px;
     }
 
-    .art-image { height:230px; }
+    .product-main-image { height:230px; }
     header { padding:14px 4%; }
     nav { gap:12px; }
 }
@@ -411,65 +417,8 @@ footer h2 {
     warmth and character to your home.
 </p>
 
-<main class="products">
-
-    <!-- PRODUCT 1 -->
-    <article class="product">
-        <div class="art-image art-one" id="golden-main">Golden Harmony</div>
-
-        <div class="product-thumbnails">
-            <button class="product-thumb active" onclick="changeArtView('golden','Golden Harmony - View 1',this)">VIEW 1</button>
-            <button class="product-thumb" onclick="changeArtView('golden','Golden Harmony - View 2',this)">VIEW 2</button>
-            <button class="product-thumb" onclick="changeArtView('golden','Golden Harmony - View 3',this)">VIEW 3</button>
-        </div>
-
-        <h2>Golden Harmony</h2>
-        <div class="price">Rs. 3,500</div>
-        <p>An elegant abstract design with warm golden tones.</p>
-
-        <button class="add-button" onclick="addAbstractArt('Golden Harmony',3500)">
-            ADD TO BAG
-        </button>
-    </article>
-
-    <!-- PRODUCT 2 -->
-    <article class="product">
-        <div class="art-image art-two" id="earthy-main">Earthy Elegance</div>
-
-        <div class="product-thumbnails">
-            <button class="product-thumb active" onclick="changeArtView('earthy','Earthy Elegance - View 1',this)">VIEW 1</button>
-            <button class="product-thumb" onclick="changeArtView('earthy','Earthy Elegance - View 2',this)">VIEW 2</button>
-            <button class="product-thumb" onclick="changeArtView('earthy','Earthy Elegance - View 3',this)">VIEW 3</button>
-        </div>
-
-        <h2>Earthy Elegance</h2>
-        <div class="price">Rs. 4,000</div>
-        <p>A graceful blend of earthy colours and modern art.</p>
-
-        <button class="add-button" onclick="addAbstractArt('Earthy Elegance',4000)">
-            ADD TO BAG
-        </button>
-    </article>
-
-    <!-- PRODUCT 3 -->
-    <article class="product">
-        <div class="art-image art-three" id="nature-main">Nature's Balance</div>
-
-        <div class="product-thumbnails">
-            <button class="product-thumb active" onclick="changeArtView('nature','Nature’s Balance - View 1',this)">VIEW 1</button>
-            <button class="product-thumb" onclick="changeArtView('nature','Nature’s Balance - View 2',this)">VIEW 2</button>
-            <button class="product-thumb" onclick="changeArtView('nature','Nature’s Balance - View 3',this)">VIEW 3</button>
-        </div>
-
-        <h2>Nature's Balance</h2>
-        <div class="price">Rs. 4,500</div>
-        <p>A sophisticated artwork inspired by natural tones.</p>
-
-        <button class="add-button" onclick="addAbstractArt('Nature\\'s Balance',4500)">
-            ADD TO BAG
-        </button>
-    </article>
-
+<main class="products" id="products">
+    <div class="loading-message">Loading Abstract Art...</div>
 </main>
 
 <div class="bag-panel" id="bag-panel">
@@ -488,31 +437,159 @@ footer h2 {
 
 <script src="./script.js"></script>
 
-<script>
-function changeArtView(product, label, button) {
-    const mainImage = document.getElementById(product + "-main");
+<script type="module">
+import { db } from "./firebase-config.js";
+import {
+    collection,
+    query,
+    where,
+    getDocs
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-    if (!mainImage) return;
+const productsContainer = document.getElementById("products");
 
-    mainImage.textContent = label;
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    }[char]));
+}
 
-    const thumbnails = button.parentElement.querySelectorAll(".product-thumb");
+function formatPrice(value) {
+    return Number(value || 0).toLocaleString("en-PK");
+}
 
-    thumbnails.forEach(function(item) {
-        item.classList.remove("active");
+function renderProduct(product, images) {
+    const card = document.createElement("article");
+    card.className = "product";
+
+    const safeImages = images.filter(Boolean);
+    const firstImage = safeImages[0] || "";
+
+    card.innerHTML = `
+        <div class="product-main-image">
+            ${firstImage
+                ? `<img class="main-product-image" src="${escapeHTML(firstImage)}" alt="${escapeHTML(product.name)}">`
+                : "No picture available"}
+        </div>
+
+        <div class="product-thumbnails">
+            ${safeImages.map((image, index) => `
+                <button class="product-thumb ${index === 0 ? "active" : ""}"
+                    type="button"
+                    data-image="${index}"
+                    aria-label="View picture ${index + 1}">
+                    <img src="${escapeHTML(image)}" alt="Product view ${index + 1}">
+                </button>
+            `).join("")}
+        </div>
+
+        <h2>${escapeHTML(product.name)}</h2>
+        <div class="price">Rs. ${formatPrice(product.price)}</div>
+        <p>${escapeHTML(product.description || "")}</p>
+
+        <button class="add-button" type="button">ADD TO BAG</button>
+    `;
+
+    const mainImage = card.querySelector(".main-product-image");
+    const thumbnails = card.querySelectorAll(".product-thumb");
+
+    thumbnails.forEach(button => {
+        button.addEventListener("click", () => {
+            const index = Number(button.dataset.image);
+
+            if (mainImage) {
+                mainImage.src = safeImages[index];
+            }
+
+            thumbnails.forEach(item => item.classList.remove("active"));
+            button.classList.add("active");
+        });
     });
 
-    button.classList.add("active");
+    card.querySelector(".add-button").addEventListener("click", () => {
+        if (typeof window.addToBag !== "function") {
+            alert("Shopping bag is not available. Please check script.js.");
+            return;
+        }
+
+        window.addToBag(
+            product.name,
+            Number(product.price || 0),
+            firstImage,
+            ""
+        );
+    });
+
+    productsContainer.appendChild(card);
 }
 
-function addAbstractArt(name, price) {
-    if (typeof window.addToBag !== "function") {
-        alert("Shopping bag is not available. Please check script.js.");
-        return;
+async function loadProducts() {
+    try {
+        const productsQuery = query(
+            collection(db, "products"),
+            where("categoryId", "==", "abstract-art")
+        );
+
+        const snapshot = await getDocs(productsQuery);
+
+        productsContainer.innerHTML = "";
+
+        if (snapshot.empty) {
+            productsContainer.innerHTML = `
+                <div class="empty-message">
+                    No Abstract Art products added yet.
+                </div>
+            `;
+            return;
+        }
+
+        for (const productDoc of snapshot.docs) {
+            const product = productDoc.data();
+            const images = [];
+
+            if (product.imageUrl) {
+                images.push(product.imageUrl);
+            }
+
+            const variationsSnapshot = await getDocs(
+                collection(db, "products", productDoc.id, "variations")
+            );
+
+            const variations = variationsSnapshot.docs
+                .map(doc => doc.data())
+                .sort((a, b) =>
+                    (a.variationNumber || 0) - (b.variationNumber || 0)
+                );
+
+            variations.forEach(variation => {
+                if (
+                    variation.imageUrl &&
+                    !images.includes(variation.imageUrl)
+                ) {
+                    images.push(variation.imageUrl);
+                }
+            });
+
+            renderProduct(product, images);
+        }
+
+    } catch (error) {
+        console.error("Abstract Art loading error:", error);
+
+        productsContainer.innerHTML = `
+            <div class="empty-message">
+                Products load nahi ho sake.
+                <br>Please check Firebase connection and category settings.
+            </div>
+        `;
     }
-
-    window.addToBag(name, price, "");
 }
+
+loadProducts();
 </script>
 
 </body>

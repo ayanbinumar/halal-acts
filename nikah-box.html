@@ -16,221 +16,224 @@
 *{box-sizing:border-box}
 
 body{
-margin:0;
-background:#faf8f2;
-color:#183b32;
-font-family:'Montserrat',sans-serif;
+    margin:0;
+    background:#faf8f2;
+    color:#183b32;
+    font-family:'Montserrat',sans-serif;
 }
 
 .page-banner{
-background:#123b32;
-color:#e3c995;
-text-align:center;
-padding:65px 20px;
+    background:#123b32;
+    color:#e3c995;
+    text-align:center;
+    padding:65px 20px;
 }
 
 .page-banner h1{
-font-family:'Cormorant Garamond',serif;
-font-size:48px;
-margin:0 0 10px;
+    font-family:'Cormorant Garamond',serif;
+    font-size:48px;
+    margin:0 0 10px;
 }
 
 .page-banner p{
-font-size:12px;
-letter-spacing:3px;
-margin:0;
+    font-size:12px;
+    letter-spacing:3px;
+    margin:0;
 }
 
 .product-section{
-max-width:1100px;
-margin:55px auto;
-padding:0 20px;
+    max-width:1150px;
+    margin:55px auto;
+    padding:0 20px;
 }
 
 .product-heading{
-text-align:center;
-margin-bottom:35px;
+    text-align:center;
+    margin-bottom:35px;
 }
 
 .product-heading h2{
-font-family:'Cormorant Garamond',serif;
-font-size:42px;
-margin:0 0 10px;
+    font-family:'Cormorant Garamond',serif;
+    font-size:42px;
+    margin:0 0 10px;
 }
 
 .product-heading p{
-color:#777;
-font-size:13px;
-line-height:1.8;
+    color:#777;
+    font-size:13px;
+    line-height:1.8;
 }
 
-.product-layout{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:45px;
-align-items:start;
+#loadingMessage,
+#emptyMessage{
+    text-align:center;
+    padding:35px 15px;
+    color:#806b48;
+    font-size:13px;
+    line-height:1.8;
 }
 
-.main-image{
-width:100%;
-height:430px;
-object-fit:cover;
-background:#eee9df;
-border:1px solid #e3d5b9;
-display:flex;
-align-items:center;
-justify-content:center;
-font-family:'Cormorant Garamond',serif;
-font-size:34px;
-color:#183b32;
-text-align:center;
-padding:20px;
+#productGrid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:35px;
+}
+
+.product-card{
+    background:#fff;
+    border:1px solid #e3d5b9;
+    padding:18px;
+    min-width:0;
+}
+
+.main-product-image{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+    background:#eee9df;
+    display:block;
+}
+
+.no-image{
+    height:350px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f0ebdf;
+    color:#806b48;
+    font-family:'Cormorant Garamond',serif;
+    font-size:28px;
 }
 
 .thumbnail-gallery{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:12px;
-margin-top:14px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-top:12px;
 }
 
 .thumbnail{
-padding:0;
-border:2px solid transparent;
-background:transparent;
-cursor:pointer;
+    width:65px;
+    height:65px;
+    padding:0;
+    border:2px solid transparent;
+    background:#f0ebdf;
+    cursor:pointer;
 }
 
 .thumbnail.active{
-border-color:#b99a60;
+    border-color:#b99a60;
 }
 
-.thumbnail-image{
-width:100%;
-height:105px;
-background:linear-gradient(145deg,#f0e5d0,#d2b982,#8c7046);
-display:flex;
-align-items:center;
-justify-content:center;
-font-family:'Cormorant Garamond',serif;
-font-size:24px;
-color:#183b32;
-}
-
-.design-name{
-font-size:10px;
-text-align:center;
-padding:7px 3px;
-color:#183b32;
-line-height:1.5;
+.thumbnail img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
 }
 
 .product-info h2{
-font-family:'Cormorant Garamond',serif;
-font-size:38px;
-margin:0 0 12px;
+    font-family:'Cormorant Garamond',serif;
+    font-size:31px;
+    margin:22px 0 8px;
 }
 
 .price{
-color:#a17d43;
-font-size:23px;
-font-weight:600;
-margin:15px 0;
+    color:#a17d43;
+    font-size:21px;
+    font-weight:600;
+    margin:12px 0;
 }
 
 .product-description{
-font-size:13px;
-color:#666;
-line-height:1.9;
+    font-size:13px;
+    color:#666;
+    line-height:1.9;
+    white-space:pre-wrap;
 }
 
 .selected-design{
-background:#f0ebdf;
-padding:13px;
-margin:20px 0;
-font-size:12px;
+    background:#f0ebdf;
+    padding:12px;
+    margin:16px 0;
+    font-size:12px;
 }
 
-.info-title{
-font-family:'Cormorant Garamond',serif;
-font-size:25px;
-margin:28px 0 12px;
+.add-button{
+    width:100%;
+    padding:15px;
+    margin-top:18px;
+    background:#123b32;
+    color:#e3c995;
+    border:none;
+    font-size:12px;
+    letter-spacing:2px;
+    cursor:pointer;
 }
 
-.inside-list{
-padding-left:20px;
-color:#666;
-font-size:13px;
-line-height:2;
+.add-button:hover{
+    background:#204d40;
 }
 
 .personalization{
-margin-top:25px;
+    max-width:750px;
+    margin:55px auto;
+    padding:28px;
+    background:#fff;
+    border:1px solid #e3d5b9;
+}
+
+.personalization h2{
+    text-align:center;
+    font-family:'Cormorant Garamond',serif;
+    font-size:34px;
+    margin-top:0;
 }
 
 .personalization label{
-display:block;
-font-size:11px;
-margin:14px 0 7px;
-letter-spacing:.5px;
+    display:block;
+    font-size:11px;
+    margin:14px 0 7px;
+    letter-spacing:.5px;
 }
 
 .personalization input,
 .personalization textarea{
-width:100%;
-padding:13px;
-border:1px solid #ddd3c0;
-background:#fff;
-font-family:'Montserrat',sans-serif;
-font-size:12px;
-outline:none;
+    width:100%;
+    padding:13px;
+    border:1px solid #ddd3c0;
+    background:#fff;
+    font-family:'Montserrat',sans-serif;
+    font-size:12px;
 }
 
 .personalization textarea{
-min-height:90px;
-resize:vertical;
+    min-height:90px;
+    resize:vertical;
 }
 
-.add-button{
-width:100%;
-padding:16px;
-margin-top:22px;
-background:#123b32;
-color:#e3c995;
-border:none;
-font-size:12px;
-letter-spacing:2px;
-cursor:pointer;
-}
-
-.add-button:hover{
-background:#204d40;
-}
-
-.preview-box{
-background:#f0ebdf;
-padding:18px;
-margin-top:22px;
-font-size:12px;
-line-height:1.9;
-overflow-wrap:anywhere;
-}
-
-.preview-box h3{
-font-family:'Cormorant Garamond',serif;
-font-size:23px;
-margin:0 0 8px;
+.personalization-note{
+    font-size:11px;
+    color:#806b48;
+    line-height:1.7;
+    text-align:center;
 }
 
 @media(max-width:750px){
-.page-banner h1{font-size:38px}
-.product-layout{
-grid-template-columns:1fr;
-gap:30px;
-}
-.main-image{height:350px}
-.thumbnail-image{height:85px}
-.product-heading h2{font-size:34px}
+    .page-banner h1{font-size:38px}
+
+    #productGrid{
+        grid-template-columns:1fr;
+        gap:22px;
+    }
+
+    .main-product-image,
+    .no-image{
+        height:320px;
+    }
+
+    .product-heading h2{font-size:34px}
+
+    .personalization{padding:20px}
 }
 </style>
 </head>
@@ -238,234 +241,408 @@ gap:30px;
 <body>
 
 <header class="page-banner">
-<h1>HALAL ACTS</h1>
-<p>WHERE LOVE MEETS BLESSINGS</p>
+    <h1>HALAL ACTS</h1>
+    <p>WHERE LOVE MEETS BLESSINGS</p>
 </header>
 
 <main class="product-section">
 
-<div class="product-heading">
-<h2>Our Nikah Box</h2>
-<p>A beautiful collection of personalized Nikah Boxes, made with love and elegance.</p>
-</div>
+    <div class="product-heading">
+        <h2>Our Nikah Box Collection</h2>
+        <p>
+            Beautiful personalized Nikah Boxes, made with love and elegance.
+            Choose your favourite design.
+        </p>
+    </div>
 
-<div class="product-layout">
+    <div id="loadingMessage">Loading Nikah Box collection...</div>
 
-<div class="product-gallery">
+    <div id="emptyMessage" style="display:none">
+        No Nikah Box products are available yet.
+        Please visit again soon.
+    </div>
 
-<div id="mainBoxImage" class="main-image">
-Nikah Box
-</div>
+    <div id="productGrid"></div>
 
-<div class="thumbnail-gallery">
+    <section class="personalization">
 
-<button class="thumbnail active" type="button" onclick="changeBoxImage(0,this)">
-<div class="thumbnail-image">01</div>
-<div class="design-name">White with Silver Work</div>
-</button>
+        <h2>Personalize Your Box</h2>
 
-<button class="thumbnail" type="button" onclick="changeBoxImage(1,this)">
-<div class="thumbnail-image">02</div>
-<div class="design-name">White with Golden Work</div>
-</button>
+        <p class="personalization-note">
+            Add your personalization details before adding your selected box to the bag.
+        </p>
 
-<button class="thumbnail" type="button" onclick="changeBoxImage(2,this)">
-<div class="thumbnail-image">03</div>
-<div class="design-name">Skin with Golden Work</div>
-</button>
+        <label for="brideName">BRIDE FULL NAME</label>
+        <input type="text" id="brideName" placeholder="Enter bride's full name">
 
-<button class="thumbnail" type="button" onclick="changeBoxImage(3,this)">
-<div class="thumbnail-image">04</div>
-<div class="design-name">Maroon with Golden Work</div>
-</button>
+        <label for="groomName">GROOM FULL NAME</label>
+        <input type="text" id="groomName" placeholder="Enter groom's full name">
 
-<button class="thumbnail" type="button" onclick="changeBoxImage(4,this)">
-<div class="thumbnail-image">05</div>
-<div class="design-name">Black with Silver Work</div>
-</button>
+        <label for="nikahDate">NIKAH DATE</label>
+        <input type="date" id="nikahDate">
 
-<button class="thumbnail" type="button" onclick="changeBoxImage(5,this)">
-<div class="thumbnail-image">06</div>
-<div class="design-name">Black with Golden Work</div>
-</button>
+        <label for="nikahLocation">NIKAH LOCATION</label>
+        <input type="text" id="nikahLocation" placeholder="Enter Nikah location">
 
-</div>
-</div>
+        <label for="specialMessage">SPECIAL MESSAGE</label>
+        <textarea id="specialMessage" placeholder="Write your special message"></textarea>
 
-<div class="product-info">
+    </section>
 
-<h2>Nikah Box</h2>
-
-<div class="price">Rs. 5,000</div>
-
-<p class="product-description">
-A beautifully designed Nikah Box with elegant decorative work.
-Choose your favourite design from our collection.
-Every design has the same fixed price.
-</p>
-
-<div class="selected-design">
-Selected Design:
-<strong id="selectedDesign">White with Silver Work</strong>
-</div>
-
-<h3 class="info-title">What's Inside</h3>
-
-<ul class="inside-list">
-<li>Decorative Quran</li>
-<li>Scented Perfume</li>
-<li>Premium Tasbeeh</li>
-<li>Elegant Gift Box</li>
-</ul>
-
-<div class="personalization">
-
-<h3 class="info-title">Personalize Your Box</h3>
-
-<label for="brideName">Bride Full Name</label>
-<input type="text" id="brideName" placeholder="Enter bride's full name">
-
-<label for="groomName">Groom Full Name</label>
-<input type="text" id="groomName" placeholder="Enter groom's full name">
-
-<label for="nikahDate">Nikah Date</label>
-<input type="date" id="nikahDate">
-
-<label for="nikahLocation">Nikah Location</label>
-<input type="text" id="nikahLocation" placeholder="Enter Nikah location">
-
-<label for="specialMessage">Special Message</label>
-<textarea id="specialMessage" placeholder="Write your special message"></textarea>
-
-</div>
-
-<div class="preview-box">
-<h3>Your Personalization</h3>
-<div id="personalizationPreview">
-Bride: Not added yet<br>
-Groom: Not added yet<br>
-Nikah Date: Not added yet<br>
-Location: Not added yet<br>
-Message: Not added yet
-</div>
-</div>
-
-<button class="add-button" type="button" onclick="addNikahBox()">
-ADD TO BAG
-</button>
-
-</div>
-</div>
 </main>
 
 <script src="script.js"></script>
 
-<script>
-const boxDesigns=[
-{
-name:"White with Silver Work",
-image:"./images/nikah-box-1.jpg"
-},
-{
-name:"White with Golden Work",
-image:"./images/nikah-box-2.jpg"
-},
-{
-name:"Skin with Golden Work",
-image:"./images/nikah-box-3.jpg"
-},
-{
-name:"Maroon with Golden Work",
-image:"./images/nikah-box-4.jpg"
-},
-{
-name:"Black with Silver Work",
-image:"./images/nikah-box-5.jpg"
-},
-{
-name:"Black with Golden Work",
-image:"./images/nikah-box-6.jpg"
-}
-];
+<script type="module">
 
-let selectedBoxDesign=0;
+import { db } from "./firebase-config.js";
 
-function changeBoxImage(index,button){
+import {
+    collection,
+    getDocs,
+    query,
+    where
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-selectedBoxDesign=index;
 
-const mainImage=document.getElementById("mainBoxImage");
+const productGrid = document.getElementById("productGrid");
+const loadingMessage = document.getElementById("loadingMessage");
+const emptyMessage = document.getElementById("emptyMessage");
 
-mainImage.textContent=boxDesigns[index].name;
 
-document.getElementById("selectedDesign").textContent=
-boxDesigns[index].name;
+function createElement(tag, className, text = "") {
+    const element = document.createElement(tag);
 
-document.querySelectorAll(".thumbnail").forEach(function(item){
-item.classList.remove("active");
-});
+    if (className) {
+        element.className = className;
+    }
 
-button.classList.add("active");
+    if (text) {
+        element.textContent = text;
+    }
 
-// Future Admin Panel integration:
-// Uploaded image will appear here.
-// Price will remain Rs. 5,000.
+    return element;
 }
 
-function escapeBoxText(value){
-const div=document.createElement("div");
-div.textContent=value;
-return div.innerHTML;
+
+// PERSONALIZATION DETAILS
+
+function getPersonalization() {
+
+    return {
+        bride: document.getElementById("brideName").value.trim(),
+        groom: document.getElementById("groomName").value.trim(),
+        date: document.getElementById("nikahDate").value,
+        location: document.getElementById("nikahLocation").value.trim(),
+        message: document.getElementById("specialMessage").value.trim()
+    };
+
 }
 
-function updatePersonalizationPreview(){
 
-const bride=document.getElementById("brideName").value||"Not added yet";
-const groom=document.getElementById("groomName").value||"Not added yet";
-const date=document.getElementById("nikahDate").value||"Not added yet";
-const location=document.getElementById("nikahLocation").value||"Not added yet";
-const message=document.getElementById("specialMessage").value||"Not added yet";
+// LOAD ONE PRODUCT'S ADDITIONAL PICTURES
 
-document.getElementById("personalizationPreview").innerHTML=
-"Bride: "+escapeBoxText(bride)+"<br>"+
-"Groom: "+escapeBoxText(groom)+"<br>"+
-"Nikah Date: "+escapeBoxText(date)+"<br>"+
-"Location: "+escapeBoxText(location)+"<br>"+
-"Message: "+escapeBoxText(message);
+async function getProductImages(productId, mainImage) {
+
+    const images = [];
+
+    if (mainImage) {
+        images.push({
+            imageUrl: mainImage,
+            variationNumber: 1
+        });
+    }
+
+    const variationSnapshot = await getDocs(
+        collection(db, "products", productId, "variations")
+    );
+
+    variationSnapshot.forEach(item => {
+
+        const variation = item.data();
+
+        if (variation.imageUrl) {
+            images.push({
+                imageUrl: variation.imageUrl,
+                variationNumber: Number(
+                    variation.variationNumber || images.length + 1
+                )
+            });
+        }
+
+    });
+
+    images.sort((a, b) => a.variationNumber - b.variationNumber);
+
+    return images;
+
 }
 
-document.querySelectorAll(
-"#brideName, #groomName, #nikahDate, #nikahLocation, #specialMessage"
-).forEach(function(field){
-field.addEventListener("input",updatePersonalizationPreview);
-field.addEventListener("change",updatePersonalizationPreview);
-});
 
-function addNikahBox(){
+// ADD PRODUCT TO BAG
 
-const details={
-design:boxDesigns[selectedBoxDesign].name,
-bride:document.getElementById("brideName").value.trim(),
-groom:document.getElementById("groomName").value.trim(),
-date:document.getElementById("nikahDate").value,
-location:document.getElementById("nikahLocation").value.trim(),
-message:document.getElementById("specialMessage").value.trim()
-};
+function addProductToBag(product, selectedImage, imageNumber) {
 
-if(typeof window.addToBag!=="function"){
-alert("Shopping bag is not available. Please check script.js.");
-return;
+    if (typeof window.addToBag !== "function") {
+        alert("Shopping bag is not available. Please check script.js.");
+        return;
+    }
+
+    const details = {
+        design: "Picture " + imageNumber,
+        bride: document.getElementById("brideName").value.trim(),
+        groom: document.getElementById("groomName").value.trim(),
+        date: document.getElementById("nikahDate").value,
+        location: document.getElementById("nikahLocation").value.trim(),
+        message: document.getElementById("specialMessage").value.trim()
+    };
+
+    window.addToBag(
+        product.name,
+        Number(product.price || 0),
+        selectedImage,
+        details
+    );
+
 }
 
-window.addToBag(
-"Nikah Box",
-5000,
-boxDesigns[selectedBoxDesign].image,
-details
-);
+
+// CREATE PRODUCT CARD
+
+async function createProductCard(item) {
+
+    const product = item.data();
+
+    const card = createElement("article", "product-card");
+
+    const images = await getProductImages(
+        item.id,
+        product.imageUrl || ""
+    );
+
+    let selectedImage = images.length ? images[0].imageUrl : "";
+    let selectedNumber = images.length ? images[0].variationNumber : 1;
+
+    const gallery = createElement("div", "product-gallery");
+
+    let mainImage;
+
+    if (selectedImage) {
+
+        mainImage = createElement("img", "main-product-image");
+        mainImage.src = selectedImage;
+        mainImage.alt = product.name || "Nikah Box";
+
+    } else {
+
+        mainImage = createElement("div", "no-image", "HALAL ACTS");
+
+    }
+
+    gallery.appendChild(mainImage);
+
+
+    // THUMBNAILS
+
+    if (images.length > 1) {
+
+        const thumbnailGallery = createElement(
+            "div",
+            "thumbnail-gallery"
+        );
+
+        images.forEach((image, index) => {
+
+            const thumbnail = createElement("button", "thumbnail");
+
+            thumbnail.type = "button";
+
+            const thumbnailImage = createElement("img");
+
+            thumbnailImage.src = image.imageUrl;
+            thumbnailImage.alt = "Product picture " + (index + 1);
+
+            thumbnail.appendChild(thumbnailImage);
+
+            if (index === 0) {
+                thumbnail.classList.add("active");
+            }
+
+            thumbnail.addEventListener("click", () => {
+
+                selectedImage = image.imageUrl;
+                selectedNumber = image.variationNumber;
+
+                if (mainImage.tagName === "IMG") {
+                    mainImage.src = selectedImage;
+                } else {
+                    const newImage = createElement("img", "main-product-image");
+                    newImage.src = selectedImage;
+                    newImage.alt = product.name || "Nikah Box";
+
+                    mainImage.replaceWith(newImage);
+                    mainImage = newImage;
+                }
+
+                thumbnailGallery
+                    .querySelectorAll(".thumbnail")
+                    .forEach(button => button.classList.remove("active"));
+
+                thumbnail.classList.add("active");
+
+            });
+
+            thumbnailGallery.appendChild(thumbnail);
+
+        });
+
+        gallery.appendChild(thumbnailGallery);
+
+    }
+
+
+    // PRODUCT INFORMATION
+
+    const info = createElement("div", "product-info");
+
+    const name = createElement(
+        "h2",
+        "",
+        product.name || "Nikah Box"
+    );
+
+    const price = createElement(
+        "div",
+        "price",
+        "Rs. " + Number(product.price || 0).toLocaleString("en-PK")
+    );
+
+    const description = createElement(
+        "p",
+        "product-description",
+        product.description || "A beautiful personalized Nikah Box."
+    );
+
+    const selectedDesign = createElement(
+        "div",
+        "selected-design"
+    );
+
+    selectedDesign.appendChild(
+        document.createTextNode("Selected Picture: ")
+    );
+
+    const selectedDesignValue = createElement(
+        "strong",
+        "",
+        "Picture " + selectedNumber
+    );
+
+    selectedDesign.appendChild(selectedDesignValue);
+
+
+    const addButton = createElement(
+        "button",
+        "add-button",
+        "ADD TO BAG"
+    );
+
+    addButton.type = "button";
+
+    addButton.addEventListener("click", () => {
+
+        if (!selectedImage) {
+            alert("This product has no picture yet.");
+            return;
+        }
+
+        addProductToBag(
+            product,
+            selectedImage,
+            selectedNumber
+        );
+
+    });
+
+
+    // Update selected picture label
+
+    gallery.addEventListener("click", event => {
+
+        if (event.target.closest(".thumbnail")) {
+            selectedDesignValue.textContent =
+                "Picture " + selectedNumber;
+        }
+
+    });
+
+
+    info.appendChild(name);
+    info.appendChild(price);
+    info.appendChild(description);
+    info.appendChild(selectedDesign);
+    info.appendChild(addButton);
+
+    card.appendChild(gallery);
+    card.appendChild(info);
+
+    return card;
+
 }
 
-updatePersonalizationPreview();
+
+// LOAD NIKAH BOX PRODUCTS FROM FIREBASE
+
+async function loadNikahBoxProducts() {
+
+    loadingMessage.style.display = "block";
+    loadingMessage.textContent = "Loading Nikah Box collection...";
+
+    emptyMessage.style.display = "none";
+    productGrid.innerHTML = "";
+
+    try {
+
+        const productsQuery = query(
+            collection(db, "products"),
+            where("categoryId", "==", "nikah-box")
+        );
+
+        const snapshot = await getDocs(productsQuery);
+
+        if (snapshot.empty) {
+
+            loadingMessage.style.display = "none";
+            emptyMessage.style.display = "block";
+
+            return;
+
+        }
+
+        for (const item of snapshot.docs) {
+
+            const card = await createProductCard(item);
+            productGrid.appendChild(card);
+
+        }
+
+        loadingMessage.style.display = "none";
+
+    } catch(error) {
+
+        console.error("Nikah Box loading error:", error);
+
+        loadingMessage.textContent =
+            "Products could not load. Please refresh the page. Error: " +
+            error.message;
+
+    }
+
+}
+
+
+loadNikahBoxProducts();
+
 </script>
 
 </body>

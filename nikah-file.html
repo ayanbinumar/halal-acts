@@ -9,77 +9,360 @@
 <meta name="description" content="Elegant and personalized Nikah Files by HALAL ACTS.">
 
 <link rel="stylesheet" href="style.css">
+
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#faf4e7;color:#102c1d;font-family:'Montserrat',sans-serif}
-header{background:#071b11;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{color:white;text-decoration:none;font-family:'Cormorant Garamond',serif;font-size:29px;letter-spacing:2px}
+
+body{
+margin:0;
+background:#faf4e7;
+color:#102c1d;
+font-family:'Montserrat',sans-serif;
+}
+
+header{
+background:#071b11;
+padding:18px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:15px;
+}
+
+.logo{
+color:white;
+text-decoration:none;
+font-family:'Cormorant Garamond',serif;
+font-size:29px;
+letter-spacing:2px;
+}
+
 nav{display:flex;gap:20px}
-nav a{color:white;text-decoration:none;font-size:11px;letter-spacing:1px}
 
-.luxury-banner{margin:28px 5%;min-height:390px;padding:55px 7%;border:1px solid #c5a05e;background:radial-gradient(circle at 78% 45%,#365b46 0%,transparent 35%),linear-gradient(120deg,#071b11,#173d2e);display:flex;align-items:center;justify-content:space-between;gap:30px;overflow:hidden}
+nav a{
+color:white;
+text-decoration:none;
+font-size:11px;
+letter-spacing:1px;
+}
+
+.luxury-banner{
+margin:28px 5%;
+min-height:390px;
+padding:55px 7%;
+border:1px solid #c5a05e;
+background:
+radial-gradient(circle at 78% 45%,#365b46 0%,transparent 35%),
+linear-gradient(120deg,#071b11,#173d2e);
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:30px;
+overflow:hidden;
+}
+
 .banner-content{max-width:550px}
-.banner-small{color:#dfc594;font-size:11px;letter-spacing:4px;margin-bottom:18px}
-.banner-content h1{font-family:'Cormorant Garamond',serif;color:#f8efdc;font-size:clamp(40px,6vw,65px);line-height:1.05;font-weight:500;margin:0 0 18px}
-.banner-content p{color:#e2d4b7;font-size:11px;letter-spacing:2px;line-height:2}
-.banner-file{width:235px;height:275px;flex-shrink:0;background:linear-gradient(145deg,#e9d7b5,#b99a65);border:8px solid #c5a05e;outline:1px solid #f1dfb8;outline-offset:-5px;position:relative;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 35px #0006;transform:rotate(3deg)}
-.banner-file:before{content:"";position:absolute;inset:12px;border:1px solid #806b48}
-.banner-file span{position:relative;z-index:1;color:#173b2c;font-family:'Cormorant Garamond',serif;font-size:32px;text-align:center;line-height:1.3}
 
-.hero{text-align:center;padding:45px 20px 35px}
-.hero h1{font-family:'Cormorant Garamond',serif;font-size:52px;margin:0 0 10px}
-.hero p{color:#806b48;font-size:11px;letter-spacing:2px}
-.intro{max-width:720px;margin:0 auto 40px;padding:0 20px;text-align:center;color:#716c60;font-size:13px;line-height:1.9}
+.banner-small{
+color:#dfc594;
+font-size:11px;
+letter-spacing:4px;
+margin-bottom:18px;
+}
 
-.products{max-width:1100px;margin:0 auto 75px;padding:0 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
-.product{background:#fffdf8;border:1px solid #e4d5b8;padding:15px;text-align:center;transition:.3s}
-.product:hover{transform:translateY(-5px);box-shadow:0 10px 25px #00000012}
+.banner-content h1{
+font-family:'Cormorant Garamond',serif;
+color:#f8efdc;
+font-size:clamp(40px,6vw,65px);
+line-height:1.05;
+font-weight:500;
+margin:0 0 18px;
+}
 
-.file-design{height:250px;display:flex;align-items:center;justify-content:center;padding:20px;border:9px solid #c5a05e;outline:1px solid #9d7c46;outline-offset:-5px;text-align:center;font-family:'Cormorant Garamond',serif;font-size:29px;color:#f8e9c9;position:relative;transition:.3s}
-.file-design span{display:block;font-size:14px;margin-top:12px;letter-spacing:2px}
-.white-silver{background:linear-gradient(145deg,#f5f1e9,#c9cbd0,#8c929b);color:#394047}
-.white-gold{background:linear-gradient(145deg,#fffaf0,#e7d5ad,#b99a65);color:#594421}
-.skin-gold{background:linear-gradient(145deg,#f0d5c3,#d3a58a,#a77b60);color:#593c30}
-.maroon-gold{background:linear-gradient(145deg,#451b2b,#873c4d,#c5a05e)}
-.black-silver{background:linear-gradient(145deg,#111111,#414141,#aeb0b3)}
-.black-gold{background:linear-gradient(145deg,#101010,#403326,#c5a05e)}
+.banner-content p{
+color:#e2d4b7;
+font-size:11px;
+letter-spacing:2px;
+line-height:2;
+}
 
-.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:13px 0}
-.gallery button{width:100%;height:42px;padding:3px;margin:0;border:2px solid #d7c49f;background:#eee2d1;color:#102c1d;font-family:'Montserrat',sans-serif;font-size:10px;letter-spacing:0;cursor:pointer}
-.gallery button.active{border:2px solid #102c1d;background:#c5a05e;color:#071b11}
+.banner-file{
+width:235px;
+height:275px;
+flex-shrink:0;
+background:linear-gradient(145deg,#e9d7b5,#b99a65);
+border:8px solid #c5a05e;
+outline:1px solid #f1dfb8;
+outline-offset:-5px;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 20px 35px #0006;
+transform:rotate(3deg);
+}
 
-.product h2{font-family:'Cormorant Garamond',serif;font-size:25px;margin:18px 0 8px}
-.price{color:#987746;font-weight:600;margin:10px 0}
-.product p{color:#716c60;font-size:12px;line-height:1.8;min-height:42px}
-.design-label{font-size:11px;color:#806b48;min-height:18px;margin:8px 0}
-.product .add-button{width:100%;padding:14px;margin-top:12px;background:#102c1d;color:white;border:1px solid #c5a05e;font-size:10px;letter-spacing:1.5px;cursor:pointer;transition:.3s}
-.product .add-button:hover{background:#c5a05e;color:#071b11}
+.banner-file:before{
+content:"";
+position:absolute;
+inset:12px;
+border:1px solid #806b48;
+}
 
-.bag-panel{display:none;position:fixed;top:0;right:0;width:min(400px,100%);height:100vh;background:#fffdf8;z-index:9999;padding:25px;overflow-y:auto;box-shadow:-5px 0 25px #0003}
+.banner-file span{
+position:relative;
+z-index:1;
+color:#173b2c;
+font-family:'Cormorant Garamond',serif;
+font-size:32px;
+text-align:center;
+line-height:1.3;
+}
+
+.hero{
+text-align:center;
+padding:45px 20px 35px;
+}
+
+.hero h1{
+font-family:'Cormorant Garamond',serif;
+font-size:52px;
+margin:0 0 10px;
+}
+
+.hero p{
+color:#806b48;
+font-size:11px;
+letter-spacing:2px;
+}
+
+.intro{
+max-width:720px;
+margin:0 auto 40px;
+padding:0 20px;
+text-align:center;
+color:#716c60;
+font-size:13px;
+line-height:1.9;
+}
+
+.products{
+max-width:1100px;
+margin:0 auto 75px;
+padding:0 20px;
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:25px;
+}
+
+.product{
+background:#fffdf8;
+border:1px solid #e4d5b8;
+padding:15px;
+text-align:center;
+transition:.3s;
+min-width:0;
+}
+
+.product:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 25px #00000012;
+}
+
+.main-image-area{
+height:250px;
+width:100%;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:8px;
+border:9px solid #c5a05e;
+outline:1px solid #9d7c46;
+outline-offset:-5px;
+background:linear-gradient(145deg,#e9d7b5,#b99a65);
+overflow:hidden;
+}
+
+.product-main-image{
+width:100%;
+height:100%;
+object-fit:contain;
+}
+
+.image-placeholder{
+font-family:'Cormorant Garamond',serif;
+font-size:29px;
+color:#173b2c;
+text-align:center;
+padding:15px;
+}
+
+.gallery{
+display:flex;
+justify-content:center;
+gap:7px;
+margin:13px 0;
+flex-wrap:wrap;
+}
+
+.gallery button{
+width:48px;
+height:48px;
+padding:3px;
+border:2px solid #d7c49f;
+background:#eee2d1;
+cursor:pointer;
+}
+
+.gallery button.active{
+border:2px solid #102c1d;
+}
+
+.gallery img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.product h2{
+font-family:'Cormorant Garamond',serif;
+font-size:25px;
+margin:18px 0 8px;
+}
+
+.price{
+color:#987746;
+font-weight:600;
+margin:10px 0;
+}
+
+.product-description{
+color:#716c60;
+font-size:12px;
+line-height:1.8;
+min-height:42px;
+}
+
+.product .add-button{
+width:100%;
+padding:14px;
+margin-top:12px;
+background:#102c1d;
+color:white;
+border:1px solid #c5a05e;
+font-size:10px;
+letter-spacing:1.5px;
+cursor:pointer;
+transition:.3s;
+}
+
+.product .add-button:hover{
+background:#c5a05e;
+color:#071b11;
+}
+
+.loading-message,
+.empty-message,
+.error-message{
+grid-column:1/-1;
+text-align:center;
+padding:45px 15px;
+color:#806b48;
+font-size:13px;
+line-height:1.8;
+}
+
+.bag-panel{
+display:none;
+position:fixed;
+top:0;
+right:0;
+width:min(400px,100%);
+height:100vh;
+background:#fffdf8;
+z-index:9999;
+padding:25px;
+overflow-y:auto;
+box-shadow:-5px 0 25px #0003;
+}
+
 .bag-panel.open{display:block}
-.bag-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dfcfad;padding-bottom:15px;margin-bottom:20px}
-.bag-header h2{font-family:'Cormorant Garamond',serif;font-size:27px;margin:0}
-.bag-header button{background:#102c1d;color:white;border:0;padding:9px 14px;cursor:pointer}
 
-footer{background:#071b11;color:white;text-align:center;padding:28px 15px;font-size:12px}
-footer h2{font-family:'Cormorant Garamond',serif;font-size:28px}
+.bag-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+border-bottom:1px solid #dfcfad;
+padding-bottom:15px;
+margin-bottom:20px;
+}
+
+.bag-header h2{
+font-family:'Cormorant Garamond',serif;
+font-size:27px;
+margin:0;
+}
+
+.bag-header button{
+background:#102c1d;
+color:white;
+border:0;
+padding:9px 14px;
+cursor:pointer;
+}
+
+footer{
+background:#071b11;
+color:white;
+text-align:center;
+padding:28px 15px;
+font-size:12px;
+}
+
+footer h2{
+font-family:'Cormorant Garamond',serif;
+font-size:28px;
+}
 
 @media(max-width:750px){
-.luxury-banner{min-height:auto;padding:40px 25px;flex-direction:column;align-items:flex-start}
-.banner-file{width:200px;height:235px;align-self:center}
-.products{grid-template-columns:repeat(2,1fr);gap:13px}
+.luxury-banner{
+min-height:auto;
+padding:40px 25px;
+flex-direction:column;
+align-items:flex-start;
+}
+
+.banner-file{
+width:200px;
+height:235px;
+align-self:center;
+}
+
+.products{
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:13px;
+}
+
 .product{padding:9px}
-.file-design{height:180px;font-size:23px}
+
+.main-image-area{
+height:180px;
+}
+
 .product h2{font-size:21px}
 .hero h1{font-size:40px}
-.gallery{gap:4px}
-.gallery button{height:38px;font-size:9px}
 }
+
 @media(max-width:430px){
-.products{grid-template-columns:1fr;max-width:380px}
-.file-design{height:230px}
+.products{
+grid-template-columns:1fr;
+max-width:380px;
+}
+
+.main-image-area{height:230px}
 }
 </style>
 </head>
@@ -88,20 +371,30 @@ footer h2{font-family:'Cormorant Garamond',serif;font-size:28px}
 
 <header>
 <a href="index.html" class="logo">HALAL ACTS</a>
+
 <nav>
 <a href="index.html">HOME</a>
 <a href="collections.html">COLLECTIONS</a>
-<a href="#" onclick="showBag();return false;">BAG (<span id="bag-count">0</span>)</a>
+<a href="#" onclick="showBag();return false;">
+BAG (<span id="bag-count">0</span>)
+</a>
 </nav>
 </header>
 
 <section class="luxury-banner">
+
 <div class="banner-content">
 <div class="banner-small">HALAL ACTS · NIKAH COLLECTION</div>
+
 <h1>Beautifully Preserving Your Forever</h1>
+
 <p>ELEGANT DOCUMENTS · PRECIOUS MEMORIES · TIMELESS KEEPSAKES</p>
 </div>
-<div class="banner-file"><span>Nikah<br>Mubarak</span></div>
+
+<div class="banner-file">
+<span>Nikah<br>Mubarak</span>
+</div>
+
 </section>
 
 <section class="hero">
@@ -115,66 +408,17 @@ Explore beautiful file designs created to preserve the memories
 of your special day.
 </p>
 
-<main class="products">
-
-<article class="product">
-<div class="file-design white-silver" id="file-one">Nikah Mubarak<span>AN ETERNAL BLESSING</span></div>
-<div class="gallery">
-<button class="active" onclick="changeFileDesign('file-one','white-silver','White with Silver Work','Nikah Mubarak',this)">01</button>
-<button onclick="changeFileDesign('file-one','white-gold','White with Golden Work','Nikah Mubarak',this)">02</button>
-<button onclick="changeFileDesign('file-one','skin-gold','Skin with Golden Work','Nikah Mubarak',this)">03</button>
-<button onclick="changeFileDesign('file-one','maroon-gold','Maroon with Golden Work','Nikah Mubarak',this)">04</button>
-<button onclick="changeFileDesign('file-one','black-silver','Black with Silver Work','Nikah Mubarak',this)">05</button>
-<button onclick="changeFileDesign('file-one','black-gold','Black with Golden Work','Nikah Mubarak',this)">06</button>
-</div>
-<div class="design-label" id="label-one">White with Silver Work</div>
-<h2>Classic Nikah File</h2>
-<div class="price">Rs. 2,500</div>
-<p>An elegant and simple file design for your Nikah documents.</p>
-<button class="add-button" onclick="addNikahFile('Classic Nikah File',2500,'label-one','file-one')">ADD TO BAG</button>
-</article>
-
-<article class="product">
-<div class="file-design white-silver" id="file-two">Bismillah<span>OUR NEW BEGINNING</span></div>
-<div class="gallery">
-<button class="active" onclick="changeFileDesign('file-two','white-silver','White with Silver Work','Bismillah',this)">01</button>
-<button onclick="changeFileDesign('file-two','white-gold','White with Golden Work','Bismillah',this)">02</button>
-<button onclick="changeFileDesign('file-two','skin-gold','Skin with Golden Work','Bismillah',this)">03</button>
-<button onclick="changeFileDesign('file-two','maroon-gold','Maroon with Golden Work','Bismillah',this)">04</button>
-<button onclick="changeFileDesign('file-two','black-silver','Black with Silver Work','Bismillah',this)">05</button>
-<button onclick="changeFileDesign('file-two','black-gold','Black with Golden Work','Bismillah',this)">06</button>
-</div>
-<div class="design-label" id="label-two">White with Silver Work</div>
-<h2>Elegant Nikah File</h2>
-<div class="price">Rs. 3,000</div>
-<p>A graceful keepsake for your special Nikah memories.</p>
-<button class="add-button" onclick="addNikahFile('Elegant Nikah File',3000,'label-two','file-two')">ADD TO BAG</button>
-</article>
-
-<article class="product">
-<div class="file-design white-silver" id="file-three">Nikah Nama<span>FOREVER & ALWAYS</span></div>
-<div class="gallery">
-<button class="active" onclick="changeFileDesign('file-three','white-silver','White with Silver Work','Nikah Nama',this)">01</button>
-<button onclick="changeFileDesign('file-three','white-gold','White with Golden Work','Nikah Nama',this)">02</button>
-<button onclick="changeFileDesign('file-three','skin-gold','Skin with Golden Work','Nikah Nama',this)">03</button>
-<button onclick="changeFileDesign('file-three','maroon-gold','Maroon with Golden Work','Nikah Nama',this)">04</button>
-<button onclick="changeFileDesign('file-three','black-silver','Black with Silver Work','Nikah Nama',this)">05</button>
-<button onclick="changeFileDesign('file-three','black-gold','Black with Golden Work','Nikah Nama',this)">06</button>
-</div>
-<div class="design-label" id="label-three">White with Silver Work</div>
-<h2>Luxury Nikah File</h2>
-<div class="price">Rs. 3,500</div>
-<p>A beautiful keepsake for your memorable occasion.</p>
-<button class="add-button" onclick="addNikahFile('Luxury Nikah File',3500,'label-three','file-three')">ADD TO BAG</button>
-</article>
-
+<main class="products" id="products">
+<div class="loading-message">Loading Nikah Files...</div>
 </main>
 
 <div class="bag-panel" id="bag-panel">
+
 <div class="bag-header">
 <h2>Your Shopping Bag</h2>
 <button onclick="closeBag()">CLOSE ✕</button>
 </div>
+
 <div id="bag-message"></div>
 </div>
 
@@ -186,27 +430,192 @@ of your special day.
 
 <script src="./script.js"></script>
 
-<script>
-function changeFileDesign(fileId,colorClass,label,title,button){
-const file=document.getElementById(fileId);
-file.className="file-design "+colorClass;
-file.innerHTML=title+"<span>"+(file.querySelector("span")?.textContent||"")+"</span>";
+<script type="module">
+import { db } from "./firebase-config.js";
 
-const labelId=fileId==="file-one"?"label-one":fileId==="file-two"?"label-two":"label-three";
-document.getElementById(labelId).textContent=label;
+import {
+collection,
+getDocs,
+query,
+where
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-button.parentElement.querySelectorAll("button").forEach(item=>item.classList.remove("active"));
-button.classList.add("active");
+const productsContainer = document.getElementById("products");
+
+function escapeHTML(value){
+return String(value ?? "").replace(/[&<>"']/g, char => ({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+})[char]);
 }
 
-function addNikahFile(name,price,labelId,fileId){
-if(typeof window.addToBag!=="function"){
+async function loadNikahFileProducts(){
+
+try{
+
+const productsQuery = query(
+collection(db,"products"),
+where("categoryId","==","nikah-file")
+);
+
+const snapshot = await getDocs(productsQuery);
+
+if(snapshot.empty){
+
+productsContainer.innerHTML = `
+<div class="empty-message">
+No Nikah File products added yet.
+<br>
+Please add products from your Admin Panel.
+</div>`;
+
+return;
+}
+
+productsContainer.innerHTML = "";
+
+for(const productDoc of snapshot.docs){
+
+const product = productDoc.data();
+
+let images = [];
+
+if(product.imageUrl){
+images.push(product.imageUrl);
+}
+
+try{
+
+const variationsSnapshot = await getDocs(
+collection(db,"products",productDoc.id,"variations")
+);
+
+const variations = variationsSnapshot.docs
+.map(doc => doc.data())
+.sort((a,b) => (a.variationNumber || 0) - (b.variationNumber || 0));
+
+variations.forEach(variation => {
+
+if(variation.imageUrl && !images.includes(variation.imageUrl)){
+images.push(variation.imageUrl);
+}
+
+});
+
+}catch(variationError){
+
+console.error("Could not load product pictures:",variationError);
+
+}
+
+const name = product.name || "Nikah File";
+const price = Number(product.price || 0);
+const description = product.description || "";
+const safeName = escapeHTML(name);
+const safeDescription = escapeHTML(description);
+const firstImage = images[0] || "";
+
+const article = document.createElement("article");
+article.className = "product";
+
+article.innerHTML = `
+
+<div class="main-image-area">
+${firstImage
+? `<img class="product-main-image" src="${firstImage}" alt="${safeName}">`
+: `<div class="image-placeholder">Nikah<br>Mubarak</div>`
+}
+</div>
+
+<div class="gallery">
+${images.map((image,index)=>`
+<button
+type="button"
+class="${index===0 ? "active" : ""}"
+data-index="${index}"
+aria-label="View picture ${index+1}">
+<img src="${image}" alt="Product picture ${index+1}">
+</button>
+`).join("")}
+</div>
+
+<h2>${safeName}</h2>
+
+<div class="price">Rs. ${price.toLocaleString("en-PK")}</div>
+
+<p class="product-description">${safeDescription}</p>
+
+<button type="button" class="add-button">
+ADD TO BAG
+</button>
+`;
+
+const mainImageArea = article.querySelector(".main-image-area");
+const galleryButtons = article.querySelectorAll(".gallery button");
+
+galleryButtons.forEach(button=>{
+
+button.addEventListener("click",()=>{
+
+const index = Number(button.dataset.index);
+const selectedImage = images[index];
+
+mainImageArea.innerHTML = `
+<img
+class="product-main-image"
+src="${selectedImage}"
+alt="${safeName}">
+`;
+
+galleryButtons.forEach(item=>item.classList.remove("active"));
+button.classList.add("active");
+
+});
+
+});
+
+article.querySelector(".add-button").addEventListener("click",()=>{
+
+if(typeof window.addToBag !== "function"){
 alert("Shopping bag is not available. Please check script.js.");
 return;
 }
-const design=document.getElementById(labelId).textContent;
-window.addToBag(name,price,"",{Design:design});
+
+const currentImage = mainImageArea.querySelector("img");
+const selectedImage = currentImage ? currentImage.src : firstImage;
+
+window.addToBag(
+name,
+price,
+selectedImage,
+description
+);
+
+});
+
+productsContainer.appendChild(article);
+
 }
+
+}catch(error){
+
+console.error("Nikah File loading error:",error);
+
+productsContainer.innerHTML = `
+<div class="error-message">
+Nikah File products load nahi ho sake.
+<br>
+Please check your Firebase connection.
+</div>`;
+
+}
+
+}
+
+loadNikahFileProducts();
 </script>
 
 </body>
